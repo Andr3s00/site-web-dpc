@@ -1,33 +1,43 @@
 import { cn } from "cn";
 import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 
+import type { Locale } from "@/lib/i18n";
 import { siteConfig } from "@/lib/site";
+import { getDictionary } from "@/lib/translations";
 
-const channels = [
-  {
-    label: "WhatsApp",
-    value: siteConfig.contact.whatsapp,
-    href: siteConfig.contact.whatsappHref,
-    icon: MessageCircle,
-    external: true,
-  },
-  {
-    label: "Correo electrónico",
-    value: siteConfig.contact.email,
-    href: siteConfig.contact.emailHref,
-    icon: Mail,
-    external: false,
-  },
-  {
-    label: "Teléfono",
-    value: siteConfig.contact.phone,
-    href: siteConfig.contact.phoneHref,
-    icon: Phone,
-    external: false,
-  },
-] as const;
+export function ContactChannels({
+  locale,
+  inverse = false,
+}: {
+  locale: Locale;
+  inverse?: boolean;
+}) {
+  const copy = getDictionary(locale).site.contact;
 
-export function ContactChannels({ inverse = false }: { inverse?: boolean }) {
+  const channels = [
+    {
+      label: copy.whatsappLabel,
+      value: siteConfig.contact.whatsapp,
+      href: siteConfig.contact.whatsappHref,
+      icon: MessageCircle,
+      external: true,
+    },
+    {
+      label: copy.emailLabel,
+      value: siteConfig.contact.email,
+      href: siteConfig.contact.emailHref,
+      icon: Mail,
+      external: false,
+    },
+    {
+      label: copy.phoneLabel,
+      value: siteConfig.contact.phone,
+      href: siteConfig.contact.phoneHref,
+      icon: Phone,
+      external: false,
+    },
+  ] as const;
+
   return (
     <div className="space-y-6">
       {channels.map((channel) => {
@@ -84,7 +94,7 @@ export function ContactChannels({ inverse = false }: { inverse?: boolean }) {
               inverse ? "text-muted-light" : "text-muted",
             )}
           >
-            Ubicación
+            {copy.locationLabel}
           </p>
           <p
             className={cn(
@@ -92,7 +102,7 @@ export function ContactChannels({ inverse = false }: { inverse?: boolean }) {
               inverse ? "text-bone" : "text-night",
             )}
           >
-            {siteConfig.contact.location}
+            {copy.location}
           </p>
         </div>
       </div>
@@ -113,7 +123,7 @@ export function ContactChannels({ inverse = false }: { inverse?: boolean }) {
               inverse ? "text-muted-light" : "text-muted",
             )}
           >
-            Horario
+            {copy.scheduleLabel}
           </p>
           <p
             className={cn(
@@ -121,7 +131,7 @@ export function ContactChannels({ inverse = false }: { inverse?: boolean }) {
               inverse ? "text-bone" : "text-night",
             )}
           >
-            {siteConfig.contact.schedule}
+            {copy.schedule}
           </p>
         </div>
       </div>

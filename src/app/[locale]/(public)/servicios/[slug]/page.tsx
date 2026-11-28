@@ -8,11 +8,16 @@ import { CtaBand } from "@/components/cta-band";
 import { Icon } from "@/components/icon";
 import { PageHero } from "@/components/page-hero";
 import { ProcessSteps } from "@/components/process-steps";
-import { processSteps } from "@/lib/content";
 import { localizedPath, resolveLocale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
-import { getServiceBySlug, services } from "@/lib/services";
-import { routes } from "@/lib/site";
+import { services } from "@/lib/services";
+import { routes, siteConfig } from "@/lib/site";
+import {
+  getDictionary,
+  getLocalizedProcessSteps,
+  getLocalizedServiceBySlug,
+  getLocalizedServices,
+} from "@/lib/translations";
 
 type ServicePageProps = {
   params: Promise<{ locale: string; slug: string }>;
@@ -29,17 +34,19 @@ export async function generateMetadata({
   params,
 }: ServicePageProps): Promise<Metadata> {
   const { locale: rawLocale, slug } = await params;
-  const service = getServiceBySlug(slug);
+  const locale = resolveLocale(rawLocale);
+  const service = getLocalizedServiceBySlug(locale, slug);
 
   if (!service) {
     return {
-      title: "Servicio no encontrado",
+      metadataBase: new URL(siteConfig.url),
+      title: getDictionary(locale).metadata.serviceNotFound,
       robots: { index: false, follow: false },
     };
   }
 
   return pageMetadata({
-    locale: resolveLocale(rawLocale),
+    locale,
     title: service.title,
     description: service.description,
     path: `${routes.services}/${service.slug}`,
@@ -50,15 +57,18 @@ export async function generateMetadata({
 export default async function ServicePage({ params }: ServicePageProps) {
   const { locale: rawLocale, slug } = await params;
   const locale = resolveLocale(rawLocale);
-  const service = getServiceBySlug(slug);
+  const copy = getDictionary(locale);
+  const service = getLocalizedServiceBySlug(locale, slug);
 
   if (!service) {
     notFound();
   }
 
-  const relatedServices = services
+  const processSteps = getLocalizedProcessSteps(locale);
+  const relatedServices = getLocalizedServices(locale)
     .filter((item) => item.slug !== service.slug)
     .slice(0, 3);
+  const labels = copy.servicePage;
 
   return (
     <main>
@@ -68,21 +78,21 @@ export default async function ServicePage({ params }: ServicePageProps) {
         description={service.description}
       >
         <nav
-          aria-label="Ruta de navegación"
+          aria-label={copy.nav.breadcrumb}
           className="mt-8 flex flex-wrap items-center gap-2 text-xs text-muted"
         >
           <Link
             href={localizedPath(locale, routes.home)}
             className="transition-colors hover:text-turquoise"
           >
-            Inicio
+            {copy.common.home}
           </Link>
           <span aria-hidden="true">/</span>
           <Link
             href={localizedPath(locale, routes.services)}
             className="transition-colors hover:text-turquoise"
           >
-            Servicios
+            {copy.common.services}
           </Link>
           <span aria-hidden="true">/</span>
           <span className="text-deep" aria-current="page">
@@ -91,7 +101,10 @@ export default async function ServicePage({ params }: ServicePageProps) {
         </nav>
       </PageHero>
 
-      <section className="bg-background py-16 lg:py-24" aria-labelledby="alcance-title">
+      <section
+        className="bg-background py-16 lg:py-24"
+        aria-labelledby="alcance-title"
+      >
         <div className="container-shell">
           <div className="grid gap-12 lg:grid-cols-[1fr_0.9fr] lg:gap-20">
             <div>
@@ -107,11 +120,14 @@ export default async function ServicePage({ params }: ServicePageProps) {
                 id="alcance-title"
                 className="mt-8 text-3xl font-semibold tracking-[-0.035em] text-night"
               >
-                Qué incluye
+                {labels.includes}
               </h2>
               <ul className="mt-8 space-y-4">
                 {service.includes.map((item) => (
-                  <li key={item} className="flex gap-4 text-sm leading-6 text-muted">
+                  <li
+                    key={item}
+                    className="flex gap-4 text-sm leading-6 text-muted"
+                  >
                     <Check
                       className="mt-1 size-4 shrink-0 text-turquoise"
                       aria-hidden="true"
@@ -124,7 +140,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
 
             <div className="border-t border-line pt-8 lg:border-l lg:border-t-0 lg:pl-16 lg:pt-0">
               <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-turquoise">
-                Enfoque
+                {labels.approach}
               </h2>
               <ul className="mt-6 space-y-5">
                 {service.highlights.map((highlight) => (
@@ -139,12 +155,18 @@ export default async function ServicePage({ params }: ServicePageProps) {
 
               <div className="mt-10">
                 <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-deep">
-                  Casos habituales
+                  {labels.typicalCases}
                 </h2>
                 <ul className="mt-5 space-y-3">
                   {service.typicalCases.map((item) => (
-                    <li key={item} className="flex gap-3 text-sm leading-6 text-muted">
-                      <span className="mt-2.5 size-1 shrink-0 bg-turquoise" aria-hidden="true" />
+                    <li
+                      key={item}
+                      className="flex gap-3 text-sm leading-6 text-muted"
+                    >
+                      <span
+                        className="mt-2.5 size-1 shrink-0 bg-turquoise"
+                        aria-hidden="true"
+                      />
                       {item}
                     </li>
                   ))}
@@ -155,14 +177,17 @@ export default async function ServicePage({ params }: ServicePageProps) {
         </div>
       </section>
 
-      <section className="bg-surface-soft py-16 lg:py-24" aria-labelledby="metodo-title">
+      <section
+        className="bg-surface-soft py-16 lg:py-24"
+        aria-labelledby="metodo-title"
+      >
         <div className="container-shell">
-          <span className="eyebrow text-deep">Método</span>
+          <span className="eyebrow text-deep">{labels.methodEyebrow}</span>
           <h2
             id="metodo-title"
             className="mt-5 max-w-2xl text-3xl font-semibold tracking-[-0.035em] text-night"
           >
-            Cómo abordamos este servicio
+            {labels.methodTitle}
           </h2>
           <div className="mt-14">
             <ProcessSteps steps={processSteps} />
@@ -170,20 +195,23 @@ export default async function ServicePage({ params }: ServicePageProps) {
         </div>
       </section>
 
-      <section className="bg-background py-16 lg:py-20" aria-labelledby="relacionados-title">
+      <section
+        className="bg-background py-16 lg:py-20"
+        aria-labelledby="relacionados-title"
+      >
         <div className="container-shell">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <h2
               id="relacionados-title"
               className="text-2xl font-semibold tracking-[-0.03em] text-night"
             >
-              Otros servicios
+              {labels.relatedTitle}
             </h2>
             <ButtonLink
               href={localizedPath(locale, routes.services)}
               variant="quiet"
             >
-              Ver el catálogo
+              {copy.actions.viewCatalog}
               <ArrowRight className="size-4" aria-hidden="true" />
             </ButtonLink>
           </div>
@@ -217,9 +245,9 @@ export default async function ServicePage({ params }: ServicePageProps) {
 
       <CtaBand
         locale={locale}
-        eyebrow="Solicitar este servicio"
-        title={`¿Necesitas ayuda con ${service.title.toLowerCase()}?`}
-        description="Cuéntanos qué sucede y qué equipo está involucrado. Con esa información podemos orientar el siguiente paso."
+        eyebrow={labels.ctaEyebrow}
+        title={`${labels.ctaTitlePrefix} ${service.title.toLowerCase()}?`}
+        description={labels.ctaDescription}
       />
     </main>
   );

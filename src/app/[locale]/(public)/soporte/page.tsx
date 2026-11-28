@@ -6,10 +6,14 @@ import { ButtonLink } from "@/components/button-link";
 import { CtaBand } from "@/components/cta-band";
 import { PageHero } from "@/components/page-hero";
 import { ProcessSteps } from "@/components/process-steps";
-import { processSteps, supportTopics } from "@/lib/content";
 import { localizedPath, resolveLocale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
 import { routes } from "@/lib/site";
+import {
+  getDictionary,
+  getLocalizedProcessSteps,
+  getLocalizedSupportTopics,
+} from "@/lib/translations";
 
 type SupportPageProps = {
   params: Promise<{ locale: string }>;
@@ -19,12 +23,13 @@ export async function generateMetadata({
   params,
 }: SupportPageProps): Promise<Metadata> {
   const { locale: rawLocale } = await params;
+  const locale = resolveLocale(rawLocale);
+  const copy = getDictionary(locale);
 
   return pageMetadata({
-    locale: resolveLocale(rawLocale),
-    title: "Soporte",
-    description:
-      "Cómo solicitar soporte técnico, qué información preparar y cómo se desarrolla la atención en Doctor de Computadores.",
+    locale,
+    title: copy.metadata.supportTitle,
+    description: copy.metadata.supportDescription,
     path: routes.support,
   });
 }
@@ -32,38 +37,47 @@ export async function generateMetadata({
 export default async function SupportPage({ params }: SupportPageProps) {
   const { locale: rawLocale } = await params;
   const locale = resolveLocale(rawLocale);
+  const copy = getDictionary(locale);
+  const processSteps = getLocalizedProcessSteps(locale);
+  const supportTopics = getLocalizedSupportTopics(locale);
 
   return (
     <main>
       <PageHero
-        eyebrow="Soporte"
-        title="Primero, entendamos el problema."
-        description="Esta página reúne lo que necesitas saber para iniciar una solicitud: por dónde escribir, qué datos preparar y cómo se organiza la atención."
+        eyebrow={copy.support.eyebrow}
+        title={copy.support.title}
+        description={copy.support.description}
       >
         <div className="mt-10 flex flex-wrap gap-3">
           <ButtonLink href={localizedPath(locale, routes.contact)} size="lg">
-            Ir a contacto
+            {copy.actions.goToContact}
             <ArrowUpRight className="size-4" aria-hidden="true" />
           </ButtonLink>
-          <ButtonLink href={localizedPath(locale, routes.services)} variant="outline" size="lg">
-            Ver servicios
+          <ButtonLink
+            href={localizedPath(locale, routes.services)}
+            variant="outline"
+            size="lg"
+          >
+            {copy.actions.viewServices}
           </ButtonLink>
         </div>
       </PageHero>
 
-      <section className="bg-background py-16 lg:py-24" aria-labelledby="preguntas-title">
+      <section
+        className="bg-background py-16 lg:py-24"
+        aria-labelledby="preguntas-title"
+      >
         <div className="container-shell grid gap-12 lg:grid-cols-[0.75fr_1.25fr] lg:gap-20">
           <div>
-            <span className="eyebrow text-deep">Preguntas frecuentes</span>
+            <span className="eyebrow text-deep">{copy.support.faqEyebrow}</span>
             <h2
               id="preguntas-title"
               className="mt-5 text-3xl font-semibold tracking-[-0.035em] text-night"
             >
-              Antes de escribirnos
+              {copy.support.faqTitle}
             </h2>
             <p className="mt-5 text-sm leading-6 text-muted">
-              Si tu situación no aparece aquí, puedes describirla directamente
-              por cualquiera de los canales de contacto.
+              {copy.support.faqDescription}
             </p>
           </div>
 
@@ -82,14 +96,17 @@ export default async function SupportPage({ params }: SupportPageProps) {
         </div>
       </section>
 
-      <section className="bg-surface-soft py-16 lg:py-24" aria-labelledby="flujo-title">
+      <section
+        className="bg-surface-soft py-16 lg:py-24"
+        aria-labelledby="flujo-title"
+      >
         <div className="container-shell">
-          <span className="eyebrow text-deep">Atención</span>
+          <span className="eyebrow text-deep">{copy.support.flowEyebrow}</span>
           <h2
             id="flujo-title"
             className="mt-5 max-w-2xl text-3xl font-semibold tracking-[-0.035em] text-night"
           >
-            Cómo se organiza una solicitud
+            {copy.support.flowTitle}
           </h2>
           <div className="mt-14">
             <ProcessSteps steps={processSteps} />
@@ -99,14 +116,14 @@ export default async function SupportPage({ params }: SupportPageProps) {
               href={localizedPath(locale, routes.contact)}
               className="inline-flex items-center gap-2 text-sm font-medium text-deep transition-colors hover:text-turquoise"
             >
-              Enviar un mensaje
+              {copy.actions.sendMessage}
               <ArrowUpRight className="size-4" aria-hidden="true" />
             </Link>
             <Link
               href={localizedPath(locale, routes.services)}
               className="inline-flex items-center gap-2 text-sm font-medium text-deep transition-colors hover:text-turquoise"
             >
-              Revisar el catálogo de servicios
+              {copy.actions.reviewCatalog}
               <ArrowUpRight className="size-4" aria-hidden="true" />
             </Link>
           </div>
@@ -115,9 +132,9 @@ export default async function SupportPage({ params }: SupportPageProps) {
 
       <CtaBand
         locale={locale}
-        eyebrow="Soporte técnico"
-        title="Estamos listos para ayudarte."
-        description="Cuéntanos qué ocurre con tu equipo y te orientaremos sobre los siguientes pasos."
+        eyebrow={copy.support.ctaEyebrow}
+        title={copy.support.ctaTitle}
+        description={copy.support.ctaDescription}
       />
     </main>
   );

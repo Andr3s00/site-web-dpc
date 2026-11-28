@@ -5,9 +5,11 @@ import { Logo } from "@/components/logo";
 import { localizedPath, type Locale } from "@/lib/i18n";
 import { footerNavigation, siteConfig, socialLinks } from "@/lib/site";
 import { getCopyrightYear } from "@/lib/time";
+import { getDictionary } from "@/lib/translations";
 
 export async function SiteFooter({ locale }: { locale: Locale }) {
   const year = await getCopyrightYear();
+  const copy = getDictionary(locale);
   const activeSocialLinks = socialLinks.filter((link) => link.href !== null);
 
   return (
@@ -17,8 +19,7 @@ export async function SiteFooter({ locale }: { locale: Locale }) {
           <div className="max-w-sm">
             <Logo locale={locale} inverse />
             <p className="mt-6 text-sm leading-6 text-bone/65">
-              Soluciones tecnológicas enfocadas en el diagnóstico claro, el
-              mantenimiento de equipos y la continuidad de tu trabajo.
+              {copy.site.footerDescription}
             </p>
             <a
               href={siteConfig.storeUrl}
@@ -26,23 +27,23 @@ export async function SiteFooter({ locale }: { locale: Locale }) {
               rel="noopener noreferrer"
               className="mt-7 inline-flex items-center gap-2 border-b border-turquoise/60 pb-1 text-sm font-medium text-bone transition-colors hover:text-turquoise"
             >
-              Visitar la tienda externa
+              {copy.site.externalStore}
               <ArrowUpRight className="size-3.5" aria-hidden="true" />
             </a>
           </div>
 
-          <nav aria-label="Enlaces del pie de página">
+          <nav aria-label={copy.nav.ariaFooter}>
             <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-turquoise">
-              Sitio
+              {copy.site.footerSiteLabel}
             </h2>
             <ul className="mt-5 space-y-3">
-              {footerNavigation.map((item) => (
+              {footerNavigation.map((item, index) => (
                 <li key={item.href}>
                   <Link
                     href={localizedPath(locale, item.href)}
                     className="text-sm text-bone/70 transition-colors hover:text-bone"
                   >
-                    {item.label}
+                    {copy.nav.footer[index]}
                   </Link>
                 </li>
               ))}
@@ -51,7 +52,7 @@ export async function SiteFooter({ locale }: { locale: Locale }) {
 
           <div>
             <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-turquoise">
-              Contacto
+              {copy.site.footerContactLabel}
             </h2>
             <ul className="mt-5 space-y-3 text-sm text-bone/70">
               <li>
@@ -70,8 +71,8 @@ export async function SiteFooter({ locale }: { locale: Locale }) {
                   {siteConfig.contact.phone}
                 </a>
               </li>
-              <li>{siteConfig.contact.location}</li>
-              <li>{siteConfig.contact.schedule}</li>
+              <li>{copy.site.contact.location}</li>
+              <li>{copy.site.contact.schedule}</li>
             </ul>
 
             {activeSocialLinks.length > 0 ? (
@@ -94,8 +95,10 @@ export async function SiteFooter({ locale }: { locale: Locale }) {
         </div>
 
         <div className="mt-14 flex flex-col gap-3 border-t border-line-light pt-6 text-xs text-bone/50 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {year} {siteConfig.name}. Todos los derechos reservados.</p>
-          <p>Información de contacto pendiente de confirmación.</p>
+          <p>
+            © {year} {siteConfig.name}. {copy.site.copyright}
+          </p>
+          <p>{copy.site.contactPending}</p>
         </div>
       </div>
     </footer>

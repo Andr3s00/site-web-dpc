@@ -1,15 +1,17 @@
+import { cn } from "cn";
 import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
+import Image from "next/image";
 
 import { ButtonLink } from "@/components/button-link";
 import { CtaBand } from "@/components/cta-band";
 import { Icon } from "@/components/icon";
 import { PageHero } from "@/components/page-hero";
 import { SectionHeading } from "@/components/section-heading";
-import { differentials } from "@/lib/content";
 import { localizedPath, resolveLocale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
 import { routes, siteConfig } from "@/lib/site";
+import { getDictionary, getLocalizedDifferentials } from "@/lib/translations";
 
 type AboutPageProps = {
   params: Promise<{ locale: string }>;
@@ -19,45 +21,35 @@ export async function generateMetadata({
   params,
 }: AboutPageProps): Promise<Metadata> {
   const { locale: rawLocale } = await params;
+  const locale = resolveLocale(rawLocale);
+  const copy = getDictionary(locale);
 
   return pageMetadata({
-    locale: resolveLocale(rawLocale),
-    title: "Nosotros",
-    description:
-      "Conoce el enfoque de Doctor de Computadores: diagnóstico claro, explicaciones comprensibles y verificaciones antes de cerrar cada trabajo.",
+    locale,
+    title: copy.metadata.aboutTitle,
+    description: copy.metadata.aboutDescription,
     path: routes.about,
   });
 }
 
-const approachLayers = [
-  {
-    label: "Observar",
-    text: "Leer los síntomas y revisar el equipo antes de actuar.",
-  },
-  {
-    label: "Explicar",
-    text: "Compartir lo encontrado y las opciones disponibles.",
-  },
-  {
-    label: "Verificar",
-    text: "Comprobar el resultado y dejar recomendaciones claras.",
-  },
-];
-
 export default async function AboutPage({ params }: AboutPageProps) {
   const { locale: rawLocale } = await params;
   const locale = resolveLocale(rawLocale);
+  const copy = getDictionary(locale);
+  const differentials = getLocalizedDifferentials(locale);
+  const steps = copy.about.steps;
+  const contact = copy.site.contact;
 
   return (
     <main>
       <PageHero
-        eyebrow="Nosotros"
-        title="Tecnología comprensible, decisiones mejor informadas."
-        description="Doctor de Computadores se enfoca en acompañar el uso de la tecnología con un criterio simple: entender el problema, explicar las alternativas y verificar el resultado."
+        eyebrow={copy.about.eyebrow}
+        title={copy.about.title}
+        description={copy.about.description}
       >
         <div className="mt-10 flex flex-wrap gap-3">
           <ButtonLink href={localizedPath(locale, routes.services)} size="lg">
-            Ver servicios
+            {copy.actions.viewServices}
             <ArrowUpRight className="size-4" aria-hidden="true" />
           </ButtonLink>
           <ButtonLink
@@ -65,22 +57,28 @@ export default async function AboutPage({ params }: AboutPageProps) {
             variant="outline"
             size="lg"
           >
-            Hablar con el equipo
+            {copy.actions.talkToTeam}
           </ButtonLink>
         </div>
       </PageHero>
 
-      <section className="bg-background py-16 lg:py-24" aria-labelledby="principios-title">
+      <section
+        className="bg-background py-16 lg:py-24"
+        aria-labelledby="principios-title"
+      >
         <div className="container-shell grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
           <SectionHeading
             id="principios-title"
-            eyebrow="Principios"
+            eyebrow={copy.about.principlesEyebrow}
             title={
               <>
-                Una forma de trabajar que se puede <span className="text-deep">explicar.</span>
+                {copy.about.principlesTitleLead}{" "}
+                <span className="text-deep">
+                  {copy.about.principlesTitleAccent}
+                </span>
               </>
             }
-            description="Prefieren procesos visibles a promesas difíciles de comprobar. Estos principios guían cada intervención."
+            description={copy.about.principlesDescription}
           />
 
           <div className="border-t border-line">
@@ -100,97 +98,101 @@ export default async function AboutPage({ params }: AboutPageProps) {
                     {differential.description}
                   </p>
                 </div>
-                <Icon name={differential.icon} className="size-5 text-turquoise sm:mt-1" />
+                <Icon
+                  name={differential.icon}
+                  className="size-5 text-turquoise sm:mt-1"
+                />
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="surface-dark border-y border-line-light py-16 lg:py-24" aria-labelledby="enfoque-title">
+      <section
+        className="surface-dark border-y border-line-light py-16 lg:py-24"
+        aria-labelledby="enfoque-title"
+      >
         <div className="container-shell grid gap-14 lg:grid-cols-2 lg:gap-20">
           <div>
             <SectionHeading
               id="enfoque-title"
               inverse
-              eyebrow="Enfoque"
+              eyebrow={copy.about.approachEyebrow}
               title={
                 <>
-                  Tres momentos, <span className="text-turquoise">una misma conversación.</span>
+                  {copy.about.approachTitleLead}{" "}
+                  <span className="text-turquoise">
+                    {copy.about.approachTitleAccent}
+                  </span>
                 </>
               }
-              description="El trabajo técnico también es comunicación. Estos son los momentos que queremos que reconozcas en cada solicitud."
+              description={copy.about.approachDescription}
             />
             <p className="mt-8 max-w-lg text-sm leading-6 text-bone/60">
-              La información de contacto y la ubicación oficial se encuentran
-              pendientes de confirmación y se publican de forma centralizada en
-              la página de contacto.
+              {copy.about.pendingNote}
             </p>
           </div>
 
-          <div aria-hidden="true" className="relative mx-auto aspect-[4/3] w-full max-w-lg self-center">
-            <div className="spatial-grid absolute inset-0" />
-            <div className="spatial-glow absolute left-1/2 top-1/2 size-[65%] -translate-x-1/2 -translate-y-1/2" />
-            <div className="spatial-ring absolute inset-[12%]" />
-            <div className="spatial-ring absolute inset-[26%]" />
-            <div className="absolute left-[6%] top-[10%] w-[74%] border border-line-light bg-night/90 p-5">
-              <span className="font-mono text-[0.6rem] uppercase tracking-[0.2em] text-turquoise">
-                Paso 01
-              </span>
-              <p className="mt-2 text-base text-bone">{approachLayers[0].label}</p>
-              <p className="mt-2 text-xs leading-5 text-bone/60">
-                {approachLayers[0].text}
-              </p>
-            </div>
-            <div className="absolute right-[4%] top-[36%] w-[72%] border border-line-light bg-night/90 p-5">
-              <span className="font-mono text-[0.6rem] uppercase tracking-[0.2em] text-turquoise">
-                Paso 02
-              </span>
-              <p className="mt-2 text-base text-bone">{approachLayers[1].label}</p>
-              <p className="mt-2 text-xs leading-5 text-bone/60">
-                {approachLayers[1].text}
-              </p>
-            </div>
-            <div className="absolute bottom-[7%] left-[12%] w-[70%] border border-turquoise/50 bg-night/90 p-5">
-              <span className="font-mono text-[0.6rem] uppercase tracking-[0.2em] text-turquoise">
-                Paso 03
-              </span>
-              <p className="mt-2 text-base text-bone">{approachLayers[2].label}</p>
-              <p className="mt-2 text-xs leading-5 text-bone/60">
-                {approachLayers[2].text}
-              </p>
-            </div>
+          <div className="relative mx-auto aspect-[4/3] w-full max-w-lg self-center overflow-hidden border border-line-light bg-night">
+            <Image
+              src="/images/about-workbench.jpg"
+              alt={copy.about.imageAlt}
+              fill
+              sizes="(max-width: 1023px) 100vw, 45vw"
+              className="object-cover"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-gradient-to-tr from-night/85 via-night/25 to-transparent"
+            />
+            <div aria-hidden="true" className="spatial-grid absolute inset-0 opacity-25" />
+
+            {steps.map((step, index) => (
+              <div key={step.label} className={cnStepPosition(index)}>
+                <span className="font-mono text-[0.6rem] uppercase tracking-[0.2em] text-turquoise">
+                  {copy.about.stepPrefix} 0{index + 1}
+                </span>
+                <p className="mt-2 text-base text-bone">{step.label}</p>
+                <p className="mt-2 text-xs leading-5 text-bone/60">{step.text}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      <section className="bg-surface-soft py-16 lg:py-20" aria-labelledby="datos-title">
+      <section
+        className="bg-surface-soft py-16 lg:py-20"
+        aria-labelledby="datos-title"
+      >
         <div className="container-shell grid gap-8 md:grid-cols-[auto_1fr] md:items-start md:gap-16">
-          <h2 id="datos-title" className="text-2xl font-semibold tracking-[-0.03em] text-night">
-            Información de la empresa
+          <h2
+            id="datos-title"
+            className="text-2xl font-semibold tracking-[-0.03em] text-night"
+          >
+            {copy.about.infoTitle}
           </h2>
           <div className="grid gap-6 sm:grid-cols-2">
             <div className="border-t border-line pt-5">
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">
-                Nombre
+                {copy.about.infoName}
               </p>
               <p className="mt-2 text-sm text-night">{siteConfig.name}</p>
             </div>
             <div className="border-t border-line pt-5">
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">
-                Ubicación
+                {copy.about.infoLocation}
               </p>
-              <p className="mt-2 text-sm text-night">{siteConfig.contact.location}</p>
+              <p className="mt-2 text-sm text-night">{contact.location}</p>
             </div>
             <div className="border-t border-line pt-5">
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">
-                Horario
+                {copy.about.infoSchedule}
               </p>
-              <p className="mt-2 text-sm text-night">{siteConfig.contact.schedule}</p>
+              <p className="mt-2 text-sm text-night">{contact.schedule}</p>
             </div>
             <div className="border-t border-line pt-5">
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">
-                Tienda
+                {copy.about.infoStore}
               </p>
               <a
                 href={siteConfig.storeUrl}
@@ -198,7 +200,7 @@ export default async function AboutPage({ params }: AboutPageProps) {
                 rel="noopener noreferrer"
                 className="mt-2 inline-flex items-center gap-1.5 text-sm text-deep transition-colors hover:text-turquoise"
               >
-                Enlace externo
+                {copy.about.infoStoreLink}
                 <ArrowUpRight className="size-3.5" aria-hidden="true" />
               </a>
             </div>
@@ -208,10 +210,21 @@ export default async function AboutPage({ params }: AboutPageProps) {
 
       <CtaBand
         locale={locale}
-        eyebrow="Conversemos"
-        title="Cuéntanos qué necesitas resolver."
-        description="Estamos listos para orientarte sobre el servicio más adecuado según tu caso."
+        eyebrow={copy.about.ctaEyebrow}
+        title={copy.about.ctaTitle}
+        description={copy.about.ctaDescription}
       />
     </main>
+  );
+}
+
+function cnStepPosition(index: number) {
+  return cn(
+    "border border-line-light bg-night/90 p-5",
+    [
+      "absolute left-[6%] top-[10%] w-[74%]",
+      "absolute right-[4%] top-[36%] w-[72%]",
+      "absolute bottom-[7%] left-[12%] w-[70%] border-turquoise/50",
+    ][index],
   );
 }

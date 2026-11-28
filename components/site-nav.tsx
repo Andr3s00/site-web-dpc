@@ -8,8 +8,10 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 
 import { ButtonLink } from "@/components/button-link";
+import { LocaleSwitcher } from "@/components/locale-switcher";
 import { localizedPath, type Locale } from "@/lib/i18n";
 import { mainNavigation, routes, siteConfig } from "@/lib/site";
+import { getDictionary } from "@/lib/translations";
 
 function isActive(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
@@ -18,18 +20,17 @@ function isActive(pathname: string, href: string) {
 export function SiteNav({ locale }: { locale: Locale }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const navigation = mainNavigation.map((item) => ({
+  const copy = getDictionary(locale);
+  const navigation = mainNavigation.map((item, index) => ({
     ...item,
+    label: copy.nav.main[index],
     href: localizedPath(locale, item.href),
   }));
   const contactHref = localizedPath(locale, routes.contact);
 
   return (
     <>
-      <nav
-        aria-label="Navegación principal"
-        className="hidden items-center gap-7 lg:flex"
-      >
+      <nav aria-label={copy.nav.ariaMain} className="hidden items-center gap-7 lg:flex">
         {navigation.map((item) => {
           const active = isActive(pathname, item.href);
 
@@ -55,7 +56,7 @@ export function SiteNav({ locale }: { locale: Locale }) {
         <button
           type="button"
           onClick={() => setOpen(true)}
-          aria-label="Abrir menú de navegación"
+          aria-label={copy.nav.openMenu}
           aria-expanded={open}
           className="inline-flex size-10 items-center justify-center border border-night/20 text-night transition-colors hover:border-turquoise hover:text-deep"
         >
@@ -68,20 +69,20 @@ export function SiteNav({ locale }: { locale: Locale }) {
             <Dialog.Popup className="surface-dark fixed inset-y-0 right-0 z-50 flex w-[min(23rem,88vw)] flex-col border-l border-line-light p-6 text-bone transition-transform duration-200 data-[ending-style]:translate-x-full data-[starting-style]:translate-x-full">
               <div className="flex items-center justify-between">
                 <Dialog.Title className="text-sm font-semibold uppercase tracking-[0.18em] text-bone">
-                  Menú
+                  {copy.nav.menuTitle}
                 </Dialog.Title>
                 <Dialog.Close
-                  aria-label="Cerrar menú"
+                  aria-label={copy.nav.closeMenu}
                   className="inline-flex size-10 items-center justify-center border border-line-light text-bone transition-colors hover:border-turquoise hover:text-turquoise"
                 >
                   <X className="size-5" aria-hidden="true" />
                 </Dialog.Close>
               </div>
               <Dialog.Description className="sr-only">
-                Enlaces principales de Doctor de Computadores.
+                {copy.nav.menuDescription}
               </Dialog.Description>
 
-              <nav aria-label="Navegación móvil" className="mt-10 flex flex-col">
+              <nav aria-label={copy.nav.ariaMobile} className="mt-10 flex flex-col">
                 {navigation.map((item, index) => {
                   const active = isActive(pathname, item.href);
 
@@ -111,13 +112,19 @@ export function SiteNav({ locale }: { locale: Locale }) {
               </nav>
 
               <div className="mt-auto space-y-4 pt-10">
+                <div className="flex items-center justify-between border-b border-line-light pb-4">
+                  <span className="text-xs uppercase tracking-[0.16em] text-muted-light">
+                    {copy.nav.switchLabel}
+                  </span>
+                  <LocaleSwitcher locale={locale} inverse />
+                </div>
                 <a
                   href={siteConfig.contact.whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center justify-between text-sm text-bone/80 transition-colors hover:text-turquoise"
                 >
-                  WhatsApp
+                  {copy.site.contact.whatsappLabel}
                   <ArrowUpRight className="size-4" aria-hidden="true" />
                 </a>
                 <ButtonLink
@@ -125,7 +132,7 @@ export function SiteNav({ locale }: { locale: Locale }) {
                   onClick={() => setOpen(false)}
                   className="w-full"
                 >
-                  Solicitar soporte
+                  {copy.actions.requestSupport}
                 </ButtonLink>
               </div>
             </Dialog.Popup>

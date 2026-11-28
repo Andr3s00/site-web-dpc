@@ -1,87 +1,101 @@
+import Image from "next/image";
+
+import type { Locale } from "@/lib/i18n";
+import { getDictionary } from "@/lib/translations";
+
 /**
- * Visual espacial construido con CSS y SVG, sin librerías 3D ni imágenes
- * externas. Es decorativo: el contenido accesible vive en el texto del hero.
+ * Imagen real del entorno de trabajo con una capa espacial muy contenida.
+ * El texto accesible del hero explica el servicio; la imagen aporta contexto.
  */
-export function HeroVisual() {
+export function HeroVisual({ locale }: { locale: Locale }) {
+  const copy = getDictionary(locale);
+  const labels = copy.heroVisual;
+
   return (
-    <div
-      aria-hidden="true"
-      className="relative mx-auto aspect-square w-full max-w-[520px]"
-    >
-      <div className="spatial-grid absolute inset-0" />
-      <div className="spatial-glow absolute left-1/2 top-1/2 size-[70%] -translate-x-1/2 -translate-y-1/2" />
-
-      <div className="spatial-ring absolute inset-[9%]" />
-      <div className="spatial-ring absolute inset-[21%]" />
-      <div className="spatial-ring absolute inset-[33%]" />
-      <div className="absolute inset-[45%] border border-turquoise/30" />
-
-      <svg
-        viewBox="0 0 400 400"
-        className="absolute inset-0 size-full"
-        fill="none"
-      >
-        <path
-          d="M200 20v70m0 220v70M20 200h70m220 0h70"
-          stroke="rgba(24,195,206,0.28)"
-          strokeWidth="1"
+    <div className="relative mx-auto w-full max-w-[560px]">
+      <div className="relative aspect-[5/4] w-full overflow-hidden border border-line-light/50 bg-night">
+        <Image
+          src="/images/hero-workspace.jpg"
+          alt={copy.home.heroImageAlt}
+          fill
+          sizes="(max-width: 1023px) 100vw, 45vw"
+          className="object-cover"
+          loading="eager"
+          fetchPriority="high"
         />
-        <path
-          d="M74 74l44 44m208-44l-44 44M74 326l44-44m208 44l-44-44"
-          stroke="rgba(24,195,206,0.14)"
-          strokeWidth="1"
-        />
-        <circle cx="200" cy="200" r="4" fill="#18C3CE" />
-        <circle cx="200" cy="200" r="11" stroke="rgba(24,195,206,0.55)" />
-        <path
-          d="M200 129a71 71 0 0 1 71 71"
-          stroke="#18C3CE"
-          strokeWidth="2"
-          strokeLinecap="round"
-        />
-        <path
-          d="M200 271a71 71 0 0 1-71-71"
-          stroke="#18C3CE"
-          strokeWidth="2"
-          strokeLinecap="round"
-        />
-      </svg>
 
-      <div className="absolute left-[3%] top-[20%] w-[42%] border border-line-light bg-night/90 p-3 sm:p-4">
-        <div className="spatial-scanline absolute inset-x-0 top-0 h-px" />
-        <p className="font-mono text-[0.6rem] uppercase tracking-[0.2em] text-muted-light">
-          Estado
-        </p>
-        <p className="mt-2 text-xs font-medium text-bone sm:text-sm">
-          Sistema estable
-        </p>
-      </div>
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-tr from-night/80 via-night/15 to-transparent"
+        />
+        <div aria-hidden="true" className="spatial-grid absolute inset-0 opacity-30" />
+        <div
+          aria-hidden="true"
+          className="spatial-glow absolute left-[42%] top-[38%] size-[62%] -translate-x-1/2 -translate-y-1/2 opacity-70"
+        />
 
-      <div className="absolute right-[2%] top-[38%] w-[44%] border border-line-light bg-night/90 p-3 sm:p-4">
-        <div className="spatial-scanline absolute inset-x-0 top-0 h-px" />
-        <p className="font-mono text-[0.6rem] uppercase tracking-[0.2em] text-muted-light">
-          Diagnóstico
-        </p>
-        <div className="mt-3 flex items-end justify-between gap-3">
-          <span className="font-mono text-2xl text-turquoise sm:text-3xl">
-            42%
-          </span>
-          <span className="pb-1 text-[0.65rem] text-bone/60">carga</span>
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 400 320"
+          className="absolute inset-0 size-full opacity-70"
+          fill="none"
+        >
+          <circle cx="235" cy="160" r="118" stroke="rgba(24,195,206,0.18)" />
+          <circle cx="235" cy="160" r="86" stroke="rgba(24,195,206,0.28)" />
+          <circle cx="235" cy="160" r="54" stroke="rgba(24,195,206,0.4)" />
+          <path
+            d="M235 20v34m0 212v34M75 160h34m212 0h34"
+            stroke="rgba(24,195,206,0.35)"
+            strokeWidth="1"
+          />
+          <circle cx="235" cy="160" r="4" fill="#18C3CE" />
+        </svg>
+
+        <div
+          aria-hidden="true"
+          className="absolute left-[4%] top-[16%] w-[40%] border border-line-light bg-night/90 p-3 sm:p-4"
+        >
+          <div className="spatial-scanline absolute inset-x-0 top-0 h-px" />
+          <p className="font-mono text-[0.6rem] uppercase tracking-[0.2em] text-muted-light">
+            {labels.status}
+          </p>
+          <p className="mt-2 text-xs font-medium text-bone sm:text-sm">
+            {labels.stable}
+          </p>
         </div>
-        <div className="mt-3 h-1 w-full bg-bone/10">
-          <div className="h-full w-[42%] bg-turquoise" />
-        </div>
-      </div>
 
-      <div className="absolute bottom-[8%] left-[16%] w-[46%] border border-line-light bg-night/90 p-3 sm:p-4">
-        <div className="spatial-scanline absolute inset-x-0 top-0 h-px" />
-        <p className="font-mono text-[0.6rem] uppercase tracking-[0.2em] text-muted-light">
-          Conectividad
-        </p>
-        <p className="mt-2 flex items-center gap-2 text-xs font-medium text-bone sm:text-sm">
-          <span className="size-1.5 bg-turquoise" />
-          Red activa
-        </p>
+        <div
+          aria-hidden="true"
+          className="absolute right-[3%] top-[38%] w-[42%] border border-line-light bg-night/90 p-3 sm:p-4"
+        >
+          <div className="spatial-scanline absolute inset-x-0 top-0 h-px" />
+          <p className="font-mono text-[0.6rem] uppercase tracking-[0.2em] text-muted-light">
+            {labels.diagnostic}
+          </p>
+          <div className="mt-3 flex items-end justify-between gap-3">
+            <span className="font-mono text-2xl text-turquoise sm:text-3xl">
+              42%
+            </span>
+            <span className="pb-1 text-[0.65rem] text-bone/60">{labels.load}</span>
+          </div>
+          <div className="mt-3 h-1 w-full bg-bone/10">
+            <div className="h-full w-[42%] bg-turquoise" />
+          </div>
+        </div>
+
+        <div
+          aria-hidden="true"
+          className="absolute bottom-[7%] left-[14%] w-[44%] border border-line-light bg-night/90 p-3 sm:p-4"
+        >
+          <div className="spatial-scanline absolute inset-x-0 top-0 h-px" />
+          <p className="font-mono text-[0.6rem] uppercase tracking-[0.2em] text-muted-light">
+            {labels.connectivity}
+          </p>
+          <p className="mt-2 flex items-center gap-2 text-xs font-medium text-bone sm:text-sm">
+            <span className="size-1.5 bg-turquoise" />
+            {labels.networkActive}
+          </p>
+        </div>
       </div>
     </div>
   );

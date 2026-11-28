@@ -12,6 +12,7 @@ import {
   resolveLocale,
 } from "@/lib/i18n";
 import { siteConfig } from "@/lib/site";
+import { getDictionary } from "@/lib/translations";
 
 import "../globals.css";
 
@@ -31,8 +32,6 @@ export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
 
-const pageTitle = `${siteConfig.name} — Soporte y soluciones tecnológicas`;
-
 export async function generateMetadata({
   params,
 }: {
@@ -40,6 +39,8 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale: rawLocale } = await params;
   const locale = resolveLocale(rawLocale);
+  const copy = getDictionary(locale);
+  const pageTitle = `${siteConfig.name} — ${copy.metadata.rootTitle}`;
 
   return {
     metadataBase: new URL(siteConfig.url),
@@ -47,16 +48,9 @@ export async function generateMetadata({
       default: pageTitle,
       template: `%s | ${siteConfig.name}`,
     },
-    description: siteConfig.description,
+    description: copy.site.description,
     applicationName: siteConfig.name,
-    keywords: [
-      "soporte técnico",
-      "mantenimiento de computadores",
-      "reparación de portátiles",
-      "optimización de equipos",
-      "redes y conectividad",
-      "Doctor de Computadores",
-    ],
+    keywords: [...copy.metadata.keywords],
     alternates: {
       canonical: `/${locale}`,
       languages: languageAlternates("/"),
@@ -67,12 +61,21 @@ export async function generateMetadata({
       url: localizedUrl(locale, "/", siteConfig.url),
       siteName: siteConfig.name,
       title: pageTitle,
-      description: siteConfig.description,
+      description: copy.site.description,
+      images: [
+        {
+          url: `${siteConfig.url}/opengraph-image`,
+          width: 1200,
+          height: 630,
+          alt: pageTitle,
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
       title: pageTitle,
-      description: siteConfig.description,
+      description: copy.site.description,
+      images: [`${siteConfig.url}/twitter-image`],
     },
     robots: {
       index: true,
@@ -110,7 +113,7 @@ export default async function LocaleLayout({
           href="#contenido"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-night focus:px-4 focus:py-3 focus:text-sm focus:font-semibold focus:text-bone"
         >
-          Saltar al contenido
+          {getDictionary(locale).site.skipLink}
         </a>
         {children}
       </body>

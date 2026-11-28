@@ -3,7 +3,7 @@ import Link from "next/link";
 import { cn } from "cn";
 
 import { localizedPath, type Locale } from "@/lib/i18n";
-import { siteConfig } from "@/lib/site";
+import { getDictionary } from "@/lib/translations";
 
 export function Logo({
   locale,
@@ -21,7 +21,7 @@ export function Logo({
         "group inline-flex items-center gap-3 rounded-sm focus-visible:outline-offset-4",
         className,
       )}
-      aria-label={`${siteConfig.name} — ir al inicio`}
+      aria-label={getDictionary(locale).nav.homeAriaLabel}
     >
       <span
         className={cn(
