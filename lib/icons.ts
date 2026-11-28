@@ -1,0 +1,20 @@
+/** Claves de iconos permitidas en los datos centralizados del sitio. */
+export type IconName =
+  | "headphones"
+  | "clipboard"
+  | "wrench"
+  | "gauge"
+  | "network"
+  | "shield"
+  | "search"
+  | "eye"
+  | "lightbulb"
+  | "laptop"
+  | "cpu"
+  | "server"
+  | "monitor"
+  | "smartphone"
+  | "cloud"
+  | "zap"
+  | "lock"
+  | "refresh";

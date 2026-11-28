@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+/*
+ * Paleta corporativa:
+ * Azul noche #07172B · Azul profundo #123B5A · Turquesa #18C3CE
+ * Blanco hueso #F5F3EA · Blanco #FFFFFF
+ */
+:root {
+  --night: #07172b;
+  --night-soft: #0d2440;
+  --deep: #123b5a;
+  --turquoise: #18c3ce;
+  --bone: #f5f3ea;
+  --white: #ffffff;
+
+  --background: var(--bone);
+  --foreground: var(--night);
+  --surface: var(--white);
+  --surface-soft: #eceae0;
+  --muted: #4d6073;
+  --muted-light: #9fb2c2;
+  --line: rgba(7, 23, 43, 0.13);
+  --line-light: rgba(245, 243, 234, 0.16);
+}
+
+@theme inline {
+  --color-night: var(--night);
+  --color-night-soft: var(--night-soft);
+  --color-deep: var(--deep);
+  --color-turquoise: var(--turquoise);
+  --color-bone: var(--bone);
+  --color-white: var(--white);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-soft: var(--surface-soft);
+  --color-muted: var(--muted);
+  --color-muted-light: var(--muted-light);
+  --color-line: var(--line);
+  --color-line-light: var(--line-light);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--turquoise);
+  color: var(--night);
+}
+
+:focus-visible {
+  outline: 2px solid var(--turquoise);
+  outline-offset: 3px;
+}
+
+.container-shell {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .container-shell {
+    padding-inline: 2.5rem;
+  }
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 1.5rem;
+  height: 1px;
+  background: var(--turquoise);
+}
+
+.section-rule {
+  height: 1px;
+  background: var(--line);
+}
+
+/* Fondo espacial sutil: rejilla con desvanecimiento radial. */
+.spatial-grid {
+  background-image:
+    linear-gradient(to right, rgba(24, 195, 206, 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(24, 195, 206, 0.09) 1px, transparent 1px);
+  background-size: 46px 46px;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 45%, #000 8%, transparent 72%);
+  mask-image: radial-gradient(ellipse at 50% 45%, #000 8%, transparent 72%);
+}
+
+.spatial-glow {
+  background: radial-gradient(circle, rgba(24, 195, 206, 0.2), transparent 66%);
+  filter: blur(6px);
+}
+
+.spatial-ring {
+  border: 1px solid rgba(24, 195, 206, 0.18);
+  border-radius: 9999px;
+}
+
+.spatial-scanline {
+  background: linear-gradient(90deg, transparent, rgba(24, 195, 206, 0.55), transparent);
+}
+
+.surface-dark {
+  background:
+    radial-gradient(ellipse at 78% 18%, rgba(24, 195, 206, 0.09), transparent 46%),
+    linear-gradient(145deg, var(--night) 0%, var(--night-soft) 58%, var(--deep) 100%);
+}
+
+@keyframes skeleton-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+.skeleton {
+  animation: skeleton-pulse 1.6s ease-in-out infinite;
+  background: var(--surface-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .skeleton {
+    animation: none;
+  }
+}
