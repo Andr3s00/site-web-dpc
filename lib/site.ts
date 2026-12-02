@@ -2,16 +2,16 @@ const rawSiteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://doctordecomputadores.com";
 
 /**
- * Central configuration for the corporate site.
+ * Configuración central del sitio corporativo.
  *
- * The contact details and store URL are intentionally placeholders.
- * Replace them here once the company confirms the real information.
+ * Los datos de contacto y la URL de la tienda son marcadores de posición.
+ * Sustitúyelos aquí cuando la empresa confirme la información oficial.
  */
 export const siteConfig = {
   name: "Doctor de Computadores",
-  shortName: "Doctor de Computadores",
+  shortName: "DPC",
   description:
-    "Soporte técnico, mantenimiento, reparación y optimización de computadores y equipos electrónicos. Productos tecnológicos disponibles en nuestra tienda externa.",
+    "Empresa de soporte técnico, mantenimiento y soluciones tecnológicas para computadores, portátiles, sistemas y redes. Diagnóstico claro y acompañamiento durante la atención.",
   url: rawSiteUrl.replace(/\/$/, ""),
   locale: "es_CO",
   storeUrl:
@@ -44,13 +44,15 @@ export const routes = {
 export type NavItem = {
   label: string;
   href: string;
+  external?: boolean;
 };
 
+/** Orden de prioridad comercial: servicios, soporte, contacto y tienda externa. */
 export const mainNavigation = [
-  { label: "Inicio", href: routes.home },
-  { label: "Servicios", href: routes.services },
-  { label: "Nosotros", href: routes.about },
-  { label: "Contacto", href: routes.contact },
+  { label: "Servicios", href: routes.services, external: false },
+  { label: "Soporte", href: routes.support, external: false },
+  { label: "Contacto", href: routes.contact, external: false },
+  { label: "Tienda externa", href: siteConfig.storeUrl, external: true },
 ] as const satisfies readonly NavItem[];
 
 export const footerNavigation = [
@@ -75,4 +77,23 @@ export const socialLinks: readonly SocialLink[] = [
   { label: "Instagram", href: null },
   { label: "Facebook", href: null },
   { label: "TikTok", href: null },
+];
+
+export type TrustIndicator = {
+  label: string;
+  /** `null` hasta que la empresa confirme un dato verificable. */
+  value: string | null;
+};
+
+/**
+ * Espacios preparados para incorporar pruebas sociales reales en la sección
+ * de confianza (cifras, casos documentados, certificaciones, testimonios).
+ * No se publica ningún valor mientras no esté confirmado: la interfaz solo
+ * renderiza los indicadores con `value` distinto de `null`.
+ */
+export const trustIndicators: readonly TrustIndicator[] = [
+  { label: "Equipos atendidos", value: null },
+  { label: "Casos documentados", value: null },
+  { label: "Certificaciones", value: null },
+  { label: "Testimonios", value: null },
 ];

@@ -46,6 +46,8 @@ export default async function AboutPage({ params }: AboutPageProps) {
         eyebrow={copy.about.eyebrow}
         title={copy.about.title}
         description={copy.about.description}
+        code="ABT"
+        index="04"
       >
         <div className="mt-10 flex flex-wrap gap-3">
           <ButtonLink href={localizedPath(locale, routes.services)} size="lg">
@@ -73,7 +75,7 @@ export default async function AboutPage({ params }: AboutPageProps) {
             title={
               <>
                 {copy.about.principlesTitleLead}{" "}
-                <span className="text-deep">
+                <span className="text-primary">
                   {copy.about.principlesTitleAccent}
                 </span>
               </>
@@ -87,11 +89,11 @@ export default async function AboutPage({ params }: AboutPageProps) {
                 key={differential.number}
                 className="grid gap-4 border-b border-line py-7 sm:grid-cols-[3rem_1fr_auto] sm:gap-6"
               >
-                <span className="font-mono text-xs text-deep/60">
+                <span className="font-mono text-xs tabular-nums text-primary">
                   {differential.number}
                 </span>
                 <div>
-                  <h3 className="text-lg font-semibold tracking-[-0.02em] text-night">
+                  <h3 className="text-lg font-semibold tracking-[-0.02em] text-ice">
                     {differential.title}
                   </h3>
                   <p className="mt-2 max-w-xl text-sm leading-6 text-muted">
@@ -100,7 +102,7 @@ export default async function AboutPage({ params }: AboutPageProps) {
                 </div>
                 <Icon
                   name={differential.icon}
-                  className="size-5 text-turquoise sm:mt-1"
+                  className="size-5 text-primary sm:mt-1"
                 />
               </div>
             ))}
@@ -109,10 +111,11 @@ export default async function AboutPage({ params }: AboutPageProps) {
       </section>
 
       <section
-        className="surface-dark border-y border-line-light py-16 lg:py-24"
+        className="surface-dark relative overflow-hidden border-y border-line-light py-16 lg:py-24"
         aria-labelledby="enfoque-title"
       >
-        <div className="container-shell grid gap-14 lg:grid-cols-2 lg:gap-20">
+        <div className="spatial-grid spatial-grid-inverse pointer-events-none absolute inset-0 opacity-50" />
+        <div className="container-shell relative grid gap-14 lg:grid-cols-2 lg:gap-20">
           <div>
             <SectionHeading
               id="enfoque-title"
@@ -121,19 +124,19 @@ export default async function AboutPage({ params }: AboutPageProps) {
               title={
                 <>
                   {copy.about.approachTitleLead}{" "}
-                  <span className="text-turquoise">
+                  <span className="text-ice">
                     {copy.about.approachTitleAccent}
                   </span>
                 </>
               }
               description={copy.about.approachDescription}
             />
-            <p className="mt-8 max-w-lg text-sm leading-6 text-bone/60">
+            <p className="mt-8 max-w-lg text-sm leading-6 text-ice/75">
               {copy.about.pendingNote}
             </p>
           </div>
 
-          <div className="relative mx-auto aspect-[4/3] w-full max-w-lg self-center overflow-hidden border border-line-light bg-night">
+          <div className="tech-frame relative mx-auto aspect-[4/3] w-full max-w-lg self-center overflow-hidden border border-line-light bg-night">
             <Image
               src="/images/about-workbench.jpg"
               alt={copy.about.imageAlt}
@@ -143,17 +146,22 @@ export default async function AboutPage({ params }: AboutPageProps) {
             />
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-tr from-night/85 via-night/25 to-transparent"
+              className="absolute inset-0 bg-gradient-to-tr from-night/85 via-primary/25 to-transparent"
             />
-            <div aria-hidden="true" className="spatial-grid absolute inset-0 opacity-25" />
+            <div
+              aria-hidden="true"
+              className="spatial-grid spatial-grid-inverse absolute inset-0 opacity-30"
+            />
 
             {steps.map((step, index) => (
               <div key={step.label} className={cnStepPosition(index)}>
-                <span className="font-mono text-[0.6rem] uppercase tracking-[0.2em] text-turquoise">
+                <span className="font-mono text-[0.6rem] uppercase tracking-[0.2em] text-ice/80">
                   {copy.about.stepPrefix} 0{index + 1}
                 </span>
-                <p className="mt-2 text-base text-bone">{step.label}</p>
-                <p className="mt-2 text-xs leading-5 text-bone/60">{step.text}</p>
+                <p className="mt-2 text-base text-white">{step.label}</p>
+                <p className="mt-2 text-xs leading-5 text-ice/75">
+                  {step.text}
+                </p>
               </div>
             ))}
           </div>
@@ -167,7 +175,7 @@ export default async function AboutPage({ params }: AboutPageProps) {
         <div className="container-shell grid gap-8 md:grid-cols-[auto_1fr] md:items-start md:gap-16">
           <h2
             id="datos-title"
-            className="text-2xl font-semibold tracking-[-0.03em] text-night"
+            className="text-2xl font-semibold tracking-[-0.03em] text-ice"
           >
             {copy.about.infoTitle}
           </h2>
@@ -176,19 +184,19 @@ export default async function AboutPage({ params }: AboutPageProps) {
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">
                 {copy.about.infoName}
               </p>
-              <p className="mt-2 text-sm text-night">{siteConfig.name}</p>
+              <p className="mt-2 text-sm text-ice">{siteConfig.name}</p>
             </div>
             <div className="border-t border-line pt-5">
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">
                 {copy.about.infoLocation}
               </p>
-              <p className="mt-2 text-sm text-night">{contact.location}</p>
+              <p className="mt-2 text-sm text-ice">{contact.location}</p>
             </div>
             <div className="border-t border-line pt-5">
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">
                 {copy.about.infoSchedule}
               </p>
-              <p className="mt-2 text-sm text-night">{contact.schedule}</p>
+              <p className="mt-2 text-sm text-ice">{contact.schedule}</p>
             </div>
             <div className="border-t border-line pt-5">
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">
@@ -198,7 +206,7 @@ export default async function AboutPage({ params }: AboutPageProps) {
                 href={siteConfig.storeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-2 inline-flex items-center gap-1.5 text-sm text-deep transition-colors hover:text-turquoise"
+                className="mt-2 inline-flex items-center gap-1.5 text-sm font-medium text-primary transition-colors hover:text-accent"
               >
                 {copy.about.infoStoreLink}
                 <ArrowUpRight className="size-3.5" aria-hidden="true" />
@@ -224,7 +232,7 @@ function cnStepPosition(index: number) {
     [
       "absolute left-[6%] top-[10%] w-[74%]",
       "absolute right-[4%] top-[36%] w-[72%]",
-      "absolute bottom-[7%] left-[12%] w-[70%] border-turquoise/50",
+      "absolute bottom-[7%] left-[12%] w-[70%] border-accent/50",
     ][index],
   );
 }

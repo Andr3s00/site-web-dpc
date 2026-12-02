@@ -42,6 +42,8 @@ export default async function PrivacyPage({ params }: PrivacyPageProps) {
         eyebrow={copy.privacy.eyebrow}
         title={copy.privacy.title}
         description={copy.privacy.description}
+        code="PRV"
+        index="07"
       />
 
       <section
@@ -51,7 +53,7 @@ export default async function PrivacyPage({ params }: PrivacyPageProps) {
         <div className="container-shell grid gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:gap-20">
           <h2
             id="privacidad-title"
-            className="text-2xl font-semibold tracking-[-0.03em] text-night"
+            className="text-2xl font-semibold tracking-[-0.03em] text-ice"
           >
             {copy.privacy.statusTitle}
           </h2>
@@ -63,7 +65,7 @@ export default async function PrivacyPage({ params }: PrivacyPageProps) {
               {copy.privacy.contactPrefix}{" "}
               <a
                 href={siteConfig.contact.emailHref}
-                className="text-deep underline decoration-turquoise/60 underline-offset-4 transition-colors hover:text-turquoise"
+                className="text-primary underline decoration-accent/60 underline-offset-4 transition-colors hover:text-accent"
               >
                 {siteConfig.contact.email}
               </a>

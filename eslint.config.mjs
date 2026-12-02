@@ -12,6 +12,11 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Carpetas de skills/herramientas del agente: no son código de la app.
+    ".agents/**",
+    ".opencode/**",
+    ".codex/**",
+    ".impeccable/**",
   ]),
 ]);
 

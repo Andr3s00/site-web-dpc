@@ -37,7 +37,7 @@ export function NotFoundView({ locale }: { locale: Locale }) {
         <div className="container-shell grid gap-8 md:grid-cols-3">
           <h2
             id="rutas-title"
-            className="text-2xl font-semibold tracking-[-0.03em] text-night"
+            className="text-2xl font-semibold tracking-[-0.03em] text-ice"
           >
             {copy.notFound.routesTitle}
           </h2>

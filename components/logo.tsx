@@ -22,37 +22,27 @@ export function Logo({
         className,
       )}
       aria-label={getDictionary(locale).nav.homeAriaLabel}
+      translate="no"
     >
       <span
         className={cn(
-          "relative grid size-9 shrink-0 place-items-center border",
-          inverse ? "border-line-light" : "border-night/25",
+          "relative grid size-9 shrink-0 place-items-center border transition-colors",
+          inverse ? "border-cyan/50" : "border-cyan/45",
         )}
       >
+        <span className="absolute inset-1.5 border border-electric/45" />
         <span
           className={cn(
-            "absolute inset-1.5 border",
-            inverse ? "border-line-light/70" : "border-night/15",
+            "size-2 bg-cyan shadow-[0_0_10px_rgba(0,217,255,0.8)] transition-colors group-hover:bg-energy",
           )}
         />
-        <span className="size-2 bg-turquoise" />
-        <span className="absolute -right-px -top-px size-1.5 bg-turquoise" />
+        <span className="absolute -right-px -top-px size-1.5 bg-energy" />
       </span>
       <span className="flex flex-col leading-none">
-        <span
-          className={cn(
-            "text-[0.95rem] font-semibold tracking-[-0.02em]",
-            inverse ? "text-bone" : "text-night",
-          )}
-        >
+        <span className="text-[0.95rem] font-semibold tracking-[-0.02em] text-ice">
           Doctor de
         </span>
-        <span
-          className={cn(
-            "text-[0.95rem] font-semibold tracking-[-0.02em]",
-            inverse ? "text-bone" : "text-night",
-          )}
-        >
+        <span className="text-[0.95rem] font-semibold tracking-[-0.02em] text-ice">
           Computadores
         </span>
       </span>

@@ -11,37 +11,60 @@ export function CtaBand({
   eyebrow,
   title,
   description,
+  primaryHref,
 }: {
   locale: Locale;
   eyebrow?: string;
   title?: string;
   description?: string;
+  primaryHref?: string;
 }) {
   const copy = getDictionary(locale).cta;
 
   return (
-    <section className="surface-dark border-t border-line-light" aria-labelledby="cta-title">
-      <div className="container-shell grid gap-12 py-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20 lg:py-24">
+    <section
+      className="surface-dark relative overflow-hidden border-t border-line-light/60"
+      aria-labelledby="cta-title"
+    >
+      <div className="spatial-grid spatial-grid-inverse pointer-events-none absolute inset-0 opacity-50" />
+      <div
+        aria-hidden="true"
+        className="spatial-glow spatial-glow-cyan absolute -right-24 top-0 size-[30rem] opacity-60"
+      />
+      <div
+        aria-hidden="true"
+        className="spatial-ring spatial-ring-inverse absolute -left-24 -bottom-40 size-[28rem] opacity-30"
+      />
+      <div
+        aria-hidden="true"
+        className="spatial-scanline energy-flow pointer-events-none absolute inset-x-0 top-0 h-px"
+      />
+
+      <div className="container-shell relative grid gap-12 py-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20 lg:py-24">
         <div>
-          <span className="eyebrow text-turquoise">{eyebrow ?? copy.eyebrow}</span>
+          <span className="eyebrow text-cyan">{eyebrow ?? copy.eyebrow}</span>
           <h2
             id="cta-title"
-            className="mt-6 max-w-xl text-balance text-3xl font-semibold leading-[1.12] tracking-[-0.035em] text-bone sm:text-4xl lg:text-[2.75rem]"
+            className="mt-6 max-w-xl text-balance text-3xl font-semibold leading-[1.12] tracking-[-0.035em] text-ice sm:text-4xl lg:text-[2.75rem]"
           >
             {title ?? copy.title}
           </h2>
-          <p className="mt-6 max-w-lg text-base leading-7 text-bone/70">
+          <p className="mt-6 max-w-lg text-base leading-7 text-ice/75">
             {description ?? copy.description}
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-            <ButtonLink href={localizedPath(locale, routes.contact)} size="lg">
+            <ButtonLink
+              href={primaryHref ?? localizedPath(locale, routes.support)}
+              variant="accent"
+              size="lg"
+            >
               {copy.contactButton}
               <ArrowRight className="size-4" aria-hidden="true" />
             </ButtonLink>
             <ButtonLink
               href={siteConfig.storeUrl}
-              variant="inverse"
+              variant="outline"
               size="lg"
               external
             >
@@ -51,8 +74,10 @@ export function CtaBand({
           </div>
         </div>
 
-        <div className="border-t border-line-light pt-10 lg:border-l lg:border-t-0 lg:pl-16 lg:pt-0">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-turquoise">
+        <div className="hud-panel hud-corners relative border-t border-transparent p-6 pt-10 sm:p-8 lg:border-l lg:border-t-0 lg:pl-14 lg:pt-8">
+          <span className="hud-corner-tr" />
+          <span className="hud-corner-bl" />
+          <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-cyan">
             {copy.channelsLabel}
           </p>
           <div className="mt-8">

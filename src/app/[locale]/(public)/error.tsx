@@ -27,18 +27,18 @@ export default function Error({
   return (
     <main className="surface-dark flex flex-1 items-center" role="alert">
       <div className="container-shell py-20 lg:py-28">
-        <span className="eyebrow text-turquoise">{copy.error.eyebrow}</span>
-        <h1 className="mt-7 max-w-2xl text-balance text-4xl font-semibold leading-[1.08] tracking-[-0.04em] text-bone sm:text-5xl">
+        <span className="eyebrow text-ice">{copy.error.eyebrow}</span>
+        <h1 className="mt-7 max-w-2xl text-balance text-4xl font-semibold leading-[1.08] tracking-[-0.04em] text-white sm:text-5xl">
           {copy.error.title}
         </h1>
-        <p className="mt-6 max-w-xl text-base leading-7 text-bone/70">
+        <p className="mt-6 max-w-xl text-base leading-7 text-ice/80">
           {copy.error.description}
         </p>
         <div className="mt-10 flex flex-col gap-3 sm:flex-row">
           <button
             type="button"
             onClick={() => retry()}
-            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-sm bg-turquoise px-6 text-sm font-semibold text-night transition-colors hover:bg-turquoise/85"
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-sm bg-accent px-6 text-sm font-semibold text-accent-foreground transition-colors hover:bg-accent/90 active:bg-accent/90"
           >
             {copy.actions.retry}
             <RefreshCw className="size-4" aria-hidden="true" />

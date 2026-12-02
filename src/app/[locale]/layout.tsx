@@ -11,6 +11,7 @@ import {
   openGraphLocales,
   resolveLocale,
 } from "@/lib/i18n";
+import { brand } from "@/lib/brand";
 import { siteConfig } from "@/lib/site";
 import { getDictionary } from "@/lib/translations";
 
@@ -87,7 +88,7 @@ export async function generateMetadata({
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#07172B",
+  themeColor: brand.space,
 };
 
 export default async function LocaleLayout({

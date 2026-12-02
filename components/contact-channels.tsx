@@ -39,7 +39,7 @@ export function ContactChannels({
   ] as const;
 
   return (
-    <div className="space-y-6">
+    <div className="flex flex-col gap-6">
       {channels.map((channel) => {
         const IconComponent = channel.icon;
 
@@ -48,16 +48,18 @@ export function ContactChannels({
             <span
               className={cn(
                 "mt-0.5 grid size-9 shrink-0 place-items-center border",
-                inverse ? "border-line-light text-turquoise" : "border-night/20 text-deep",
+                inverse
+                  ? "border-line-light text-ice"
+                  : "border-line text-primary",
               )}
             >
               <IconComponent className="size-4" aria-hidden="true" />
             </span>
-            <div>
+            <div className="min-w-0">
               <p
                 className={cn(
                   "text-[0.65rem] font-semibold uppercase tracking-[0.16em]",
-                  inverse ? "text-muted-light" : "text-muted",
+                  inverse ? "text-ice/70" : "text-muted",
                 )}
               >
                 {channel.label}
@@ -67,8 +69,8 @@ export function ContactChannels({
                 target={channel.external ? "_blank" : undefined}
                 rel={channel.external ? "noopener noreferrer" : undefined}
                 className={cn(
-                  "mt-1 inline-block text-sm font-medium transition-colors hover:text-turquoise",
-                  inverse ? "text-bone" : "text-night",
+                  "mt-1 inline-block break-words text-sm font-medium transition-colors hover:text-accent",
+                  inverse ? "text-white" : "text-ice",
                 )}
               >
                 {channel.value}
@@ -82,7 +84,7 @@ export function ContactChannels({
         <span
           className={cn(
             "mt-0.5 grid size-9 shrink-0 place-items-center border",
-            inverse ? "border-line-light text-turquoise" : "border-night/20 text-deep",
+            inverse ? "border-line-light text-ice" : "border-line text-primary",
           )}
         >
           <MapPin className="size-4" aria-hidden="true" />
@@ -91,7 +93,7 @@ export function ContactChannels({
           <p
             className={cn(
               "text-[0.65rem] font-semibold uppercase tracking-[0.16em]",
-              inverse ? "text-muted-light" : "text-muted",
+              inverse ? "text-ice/70" : "text-muted",
             )}
           >
             {copy.locationLabel}
@@ -99,7 +101,7 @@ export function ContactChannels({
           <p
             className={cn(
               "mt-1 text-sm font-medium",
-              inverse ? "text-bone" : "text-night",
+              inverse ? "text-white" : "text-ice",
             )}
           >
             {copy.location}
@@ -111,7 +113,7 @@ export function ContactChannels({
         <span
           className={cn(
             "mt-0.5 grid size-9 shrink-0 place-items-center border",
-            inverse ? "border-line-light text-turquoise" : "border-night/20 text-deep",
+            inverse ? "border-line-light text-ice" : "border-line text-primary",
           )}
         >
           <Clock className="size-4" aria-hidden="true" />
@@ -120,7 +122,7 @@ export function ContactChannels({
           <p
             className={cn(
               "text-[0.65rem] font-semibold uppercase tracking-[0.16em]",
-              inverse ? "text-muted-light" : "text-muted",
+              inverse ? "text-ice/70" : "text-muted",
             )}
           >
             {copy.scheduleLabel}
@@ -128,7 +130,7 @@ export function ContactChannels({
           <p
             className={cn(
               "mt-1 text-sm font-medium",
-              inverse ? "text-bone" : "text-night",
+              inverse ? "text-white" : "text-ice",
             )}
           >
             {copy.schedule}

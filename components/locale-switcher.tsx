@@ -7,7 +7,7 @@ import { usePathname } from "next/navigation";
 import { getDictionary } from "@/lib/translations";
 import type { Locale } from "@/lib/i18n";
 
-/** Alterna el idioma manteniendo la ruta actual, como en el Portafolio. */
+/** Alterna el idioma manteniendo la ruta actual. */
 export function LocaleSwitcher({
   locale,
   inverse = false,
@@ -30,11 +30,10 @@ export function LocaleSwitcher({
       className={cn(
         "inline-flex h-9 min-w-10 items-center justify-center border px-2.5",
         "font-mono text-xs font-semibold uppercase tracking-[0.12em]",
-        "transition-colors hover:border-turquoise hover:text-turquoise",
-        "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-turquoise",
+        "transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan",
         inverse
-          ? "border-line-light text-bone"
-          : "border-night/20 text-deep",
+          ? "border-line-light text-ice hover:border-cyan hover:text-cyan"
+          : "border-cyan/40 text-cyan hover:border-cyan hover:bg-cyan/10",
       )}
     >
       {targetLocale.toUpperCase()}

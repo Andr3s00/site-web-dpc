@@ -1,14 +1,18 @@
-import type {
-  Differential,
-  ProcessStep,
-  SupportTopic,
-  TechnologyCategory,
+import {
+  benefits,
+  problems,
+  type Benefit,
+  type Differential,
+  type Problem,
+  type ProcessStep,
+  type SupportTopic,
+  type TechnologyCategory,
 } from "@/lib/content";
 import type { Locale } from "@/lib/i18n";
 import { serviceCategories, services, type Service } from "@/lib/services";
 
 /**
- * Copys del sitio en ambos idiomas. El contenido sigue siendo genérico y
+ * Copys del sitio en ambos idiomas. El contenido sigue siendo prudente y
  * verificable: no añade datos comerciales, plazos, garantías ni credenciales.
  */
 const translations = {
@@ -16,7 +20,7 @@ const translations = {
     site: {
       name: "Doctor de Computadores",
       description:
-        "Soporte técnico, mantenimiento, reparación y optimización de computadores y equipos electrónicos. Productos tecnológicos disponibles en nuestra tienda externa.",
+        "Empresa de soporte técnico, mantenimiento y soluciones tecnológicas. Diagnóstico, reparación, optimización y redes con explicaciones claras.",
       footerDescription:
         "Soluciones tecnológicas enfocadas en el diagnóstico claro, el mantenimiento de equipos y la continuidad de tu trabajo.",
       footerSiteLabel: "Sitio",
@@ -37,7 +41,7 @@ const translations = {
       },
     },
     nav: {
-      main: ["Inicio", "Servicios", "Nosotros", "Contacto"],
+      main: ["Servicios", "Soporte", "Contacto", "Tienda externa"],
       footer: [
         "Inicio",
         "Servicios",
@@ -66,6 +70,7 @@ const translations = {
       viewAllServices: "Ver todos los servicios",
       seeDetail: "Ver detalle",
       goToContact: "Ir a contacto",
+      contactUs: "Contactar con nosotros",
       goToStore: "Ir a la tienda",
       externalStore: "Tienda externa",
       viewServices: "Ver servicios",
@@ -89,7 +94,7 @@ const translations = {
     metadata: {
       homeTitle: "Soporte técnico y soluciones tecnológicas",
       homeDescription:
-        "Diagnóstico, mantenimiento, reparación y optimización de computadores y equipos electrónicos. Redes, conectividad y seguridad digital con explicaciones claras.",
+        "Doctor de Computadores es una empresa de soporte, mantenimiento y soluciones tecnológicas. Diagnóstico, reparación, optimización, redes y seguridad digital.",
       servicesTitle: "Servicios",
       servicesDescription:
         "Conoce los servicios de soporte técnico, mantenimiento, reparación, optimización, redes y seguridad digital de Doctor de Computadores.",
@@ -119,51 +124,154 @@ const translations = {
       notFoundDescription: "La página que buscas no existe o cambió de ubicación.",
     },
     home: {
-      eyebrow: "Diagnóstico · Reparación · Continuidad",
-      titleLead: "Tu equipo debe trabajar para ti,",
-      titleAccent: "no al revés.",
+      eyebrow: "Soporte · Mantenimiento · Soluciones",
+      title: "Tu tecnología merece funcionar al máximo.",
       description:
-        "Atendemos incidencias, mantenemos computadores y ordenamos la tecnología que sostiene tu día a día. Con diagnóstico claro y soluciones proporcionadas.",
+        "Soluciones tecnológicas, mantenimiento y soporte especializado para que tus equipos siempre estén a la altura de lo que necesitas.",
+      heroNote:
+        "Somos una empresa de servicios: diagnosticamos, mantenemos y acompañamos la tecnología que usas cada día.",
       heroImageAlt:
-        "Espacio de trabajo tecnológico con computador portátil y herramientas de diagnóstico.",
+        "Portátil sobre una superficie de trabajo con una interfaz de diagnóstico superpuesta.",
       pillars: [
         {
-          label: "Diagnóstico primero",
-          text: "Identificamos la causa antes de proponer una intervención.",
+          label: "Soporte especializado",
+          text: "Atención para incidencias y dudas de uso.",
         },
         {
-          label: "Lenguaje claro",
-          text: "Explicamos qué ocurre y qué opciones tienes, sin tecnicismos.",
+          label: "Mantenimiento",
+          text: "Revisiones para cuidar tus equipos.",
         },
         {
-          label: "Verificación final",
-          text: "Comprobamos el resultado y dejamos recomendaciones útiles.",
+          label: "Soluciones tecnológicas",
+          text: "Optimización, redes y respaldo.",
         },
       ],
-      servicesEyebrow: "Servicios",
-      servicesTitleLead: "Lo que hacemos para que todo",
-      servicesTitleAccent: "siga funcionando.",
-      servicesDescription:
-        "Cada servicio parte de una revisión concreta. No asumimos que la solución es la misma para todos los equipos.",
-      coverageEyebrow: "Cobertura tecnológica",
-      coverageTitleLead: "De la falla puntual a la",
-      coverageTitleAccent: "infraestructura.",
-      coverageDescription:
-        "Un mismo entorno tecnológico tiene muchas capas. Revisamos cada una con el mismo criterio: entender antes de intervenir.",
-      layerPrefix: "Capa",
-      layerOne: "Equipos de trabajo",
-      layerTwo: "Sistemas y rendimiento",
-      layerThree: "Conexión y continuidad",
-      layerConnected: "Todo conectado",
-      workingEyebrow: "Nuestra forma de trabajar",
-      workingTitleLead: "Menos ruido.",
-      workingTitleAccent: "Más claridad.",
-      workingDescription:
-        "La confianza se construye con procesos comprensibles y resultados verificables. Así abordamos cada solicitud.",
-      processEyebrow: "Proceso",
-      processTitle: "Así trabajamos contigo",
-      processDescription:
-        "Un recorrido simple, pensado para que sepas en qué momento estamos y qué sigue en cada caso.",
+      trust: {
+        eyebrow: "Confianza",
+        title: "Capacidades reales, explicadas sin rodeos.",
+        description:
+          "No publicamos cifras ni credenciales que no estén confirmadas. Esto es lo que hoy podemos decir con certeza: los equipos que atendemos y los servicios que ofrecemos.",
+        equipmentLabel: "Equipos que atendemos",
+        solutionsLabel: "Áreas de solución",
+        servicesLabel: "Servicios disponibles",
+        note: "Los indicadores verificables y los testimonios se incorporarán cuando la empresa los confirme.",
+      },
+      problem: {
+        eyebrow: "El problema",
+        title: "¿Problemas con tu equipo?",
+        description:
+          "Un equipo lento, una falla repentina o una duda sobre qué actualizar. No necesitas llegar con un diagnóstico: describe lo que ocurre y conéctalo con el servicio que puede ayudarte.",
+        listLabel: "Situaciones frecuentes",
+        serviceLabel: "Servicio relacionado",
+        resolution: "No te preocupes, tenemos la solución.",
+        note: "Si tu caso no aparece aquí, también puedes consultarnos directamente.",
+        items: [
+          { title: "El computador funciona lento." },
+          { title: "Un equipo dejó de encender." },
+          { title: "El dispositivo presenta fallos." },
+          { title: "Necesita mantenimiento." },
+          { title: "No sabes qué componente actualizar." },
+          { title: "Requieres asistencia técnica." },
+        ],
+      },
+      benefits: {
+        eyebrow: "Beneficios",
+        title: "Lo que obtienes al trabajar con nosotros.",
+        description:
+          "Un servicio de tecnología se mide por la claridad con la que se diagnostica y por lo bien que se explica. Esto es lo que encontrarás en cada solicitud.",
+        diagramLabel: "Enfoque de servicio",
+        diagramCaption: "Entender · Explicar · Resolver",
+        items: [
+          {
+            title: "Diagnóstico y orientación técnica",
+            description:
+              "Identificamos la causa antes de proponer una intervención y explicamos las opciones en lenguaje claro.",
+          },
+          {
+            title: "Mantenimiento y optimización",
+            description:
+              "Revisiones y ajustes para que los equipos se mantengan en buen estado y respondan mejor en el uso diario.",
+          },
+          {
+            title: "Soluciones para diferentes dispositivos",
+            description:
+              "Computadores, portátiles, sistemas y redes: cada caso se aborda según el equipo y su contexto.",
+          },
+          {
+            title: "Acompañamiento durante la atención",
+            description:
+              "Sabes en qué momento está tu solicitud y qué se propone antes de realizar cualquier trabajo.",
+          },
+          {
+            title: "Atención enfocada en necesidades reales",
+            description:
+              "Priorizamos lo que el equipo necesita, sin añadir elementos innecesarios.",
+          },
+        ],
+      },
+      how: {
+        eyebrow: "Proceso de atención",
+        title: "¿Cómo funciona?",
+        description:
+          "Un recorrido sencillo para que sepas qué ocurre en cada momento de tu solicitud.",
+        note: "El recorrido se adapta a cada caso; estos son los momentos principales.",
+        cta: "Cómo solicitar soporte",
+      },
+      faq: {
+        eyebrow: "Preguntas frecuentes",
+        title: "Antes de escribirnos.",
+        description:
+          "Respuestas claras y prudentes. Cuando falte información comercial, te invitamos a consultar directamente.",
+        note: "¿Tu situación no aparece aquí?",
+        items: [
+          {
+            question: "¿Qué equipos pueden recibir mantenimiento o reparación?",
+            answer:
+              "Atendemos computadores de escritorio y portátiles, y revisamos software, rendimiento y conectividad. Si tienes otro dispositivo, consúltanos y te confirmamos si podemos ayudarte.",
+          },
+          {
+            question: "¿Cómo puedo solicitar soporte técnico?",
+            answer:
+              "Puedes escribirnos por WhatsApp o correo electrónico, o llamarnos. En la página de soporte también encontrarás qué información conviene tener a mano.",
+          },
+          {
+            question: "¿Puedo consultar por un problema antes de llevar mi equipo?",
+            answer:
+              "Sí. Puedes describir lo que ocurre antes de llevar el equipo; con esa información orientamos la primera revisión.",
+          },
+          {
+            question: "¿Realizan mantenimiento preventivo?",
+            answer:
+              "Sí, el mantenimiento preventivo es uno de nuestros servicios. Consúltanos para conocer su alcance según tu equipo.",
+          },
+          {
+            question: "¿También venden computadores y accesorios?",
+            answer:
+              "Los productos tecnológicos se ofrecen en nuestra tienda externa. Este sitio está enfocado en servicios de soporte, mantenimiento y soluciones tecnológicas.",
+          },
+          {
+            question: "¿Cómo puedo conocer el costo de un servicio?",
+            answer:
+              "Depende del servicio y del caso. Escríbenos describiendo el equipo y la situación para recibir orientación; la información comercial se confirma directamente.",
+          },
+        ],
+      },
+      finalCta: {
+        eyebrow: "Siguiente paso",
+        title: "Tu tecnología merece estar en buenas manos.",
+        description:
+          "Estamos aquí para ayudarte a encontrar la solución que necesitas.",
+        channelsLabel: "Canales directos",
+      },
+    },
+    heroVisual: {
+      status: "Estado",
+      statusValue: "Equipo en revisión",
+      diagnostic: "Diagnóstico",
+      diagnosticValue: "Identificando la causa",
+      support: "Soporte",
+      supportValue: "Atención especializada",
+      caption: "Soporte · Mantenimiento · Reparación",
     },
     servicesPage: {
       eyebrow: "Servicios",
@@ -294,8 +402,8 @@ const translations = {
       eyebrow: "Contacto",
       title: "Cuéntanos qué está pasando.",
       description:
-        "Escribe por tu canal preferido y describé el equipo y el problema. Con esa información podemos orientar la primera revisión.",
-      contactButton: "Ir a contacto",
+        "Escribe por tu canal preferido y describe el equipo y el problema. Con esa información podemos orientar la primera revisión.",
+      contactButton: "Solicitar soporte",
       storeButton: "Tienda externa",
       channelsLabel: "Canales de atención",
     },
@@ -315,14 +423,6 @@ const translations = {
     loading: {
       ariaLabel: "Cargando contenido",
       hidden: "Cargando contenido…",
-    },
-    heroVisual: {
-      status: "Estado",
-      stable: "Sistema estable",
-      diagnostic: "Diagnóstico",
-      load: "carga",
-      connectivity: "Conectividad",
-      networkActive: "Red activa",
     },
     differentials: [
       {
@@ -348,24 +448,24 @@ const translations = {
     ],
     processSteps: [
       {
-        title: "Cuéntanos qué ocurre",
+        title: "Cuéntanos qué necesitas",
         description:
-          "Describe el equipo, los síntomas y desde cuándo los presentas. Esa información orienta la primera revisión.",
+          "Describe tu problema o necesidad con tus palabras. No hace falta conocer el nombre del servicio.",
       },
       {
-        title: "Diagnóstico",
+        title: "Evaluamos tu equipo",
         description:
-          "Revisamos el estado del equipo y realizamos las pruebas necesarias para encontrar la causa del problema.",
+          "Revisamos la situación para identificar qué ocurre y qué alternativas son posibles.",
       },
       {
-        title: "Opciones y próximos pasos",
+        title: "Te presentamos una solución",
         description:
-          "Compartimos lo encontrado y las alternativas disponibles antes de realizar cualquier intervención.",
+          "Te explicamos el trabajo que se debe realizar y las opciones antes de intervenir.",
       },
       {
-        title: "Intervención y verificación",
+        title: "Resolvemos tu necesidad",
         description:
-          "Ejecutamos la solución acordada y comprobamos que todo funcione como se espera.",
+          "Llevamos a cabo el servicio acordado y comprobamos el resultado.",
       },
     ],
     technologyCategories: [
@@ -589,7 +689,7 @@ const translations = {
     site: {
       name: "Doctor de Computadores",
       description:
-        "Technical support, maintenance, repair and optimization for computers and electronic devices. Technology products available through our external store.",
+        "A technical support, maintenance and technology solutions company. Diagnosis, repair, optimization and networks explained clearly.",
       footerDescription:
         "Technology solutions focused on clear diagnosis, equipment maintenance and continuity of your work.",
       footerSiteLabel: "Site",
@@ -610,7 +710,7 @@ const translations = {
       },
     },
     nav: {
-      main: ["Home", "Services", "About", "Contact"],
+      main: ["Services", "Support", "Contact", "External store"],
       footer: [
         "Home",
         "Services",
@@ -639,6 +739,7 @@ const translations = {
       viewAllServices: "View all services",
       seeDetail: "View details",
       goToContact: "Go to contact",
+      contactUs: "Contact us",
       goToStore: "Go to store",
       externalStore: "External store",
       viewServices: "View services",
@@ -662,7 +763,7 @@ const translations = {
     metadata: {
       homeTitle: "Technical support and technology solutions",
       homeDescription:
-        "Diagnosis, maintenance, repair and optimization for computers and electronic devices. Networks, connectivity and digital security with clear explanations.",
+        "Doctor de Computadores is a support, maintenance and technology solutions company. Diagnosis, repair, optimization, networks and digital security.",
       servicesTitle: "Services",
       servicesDescription:
         "Explore support, maintenance, repair, optimization, network and digital security services from Doctor de Computadores.",
@@ -692,51 +793,154 @@ const translations = {
       notFoundDescription: "The page you are looking for does not exist or has moved.",
     },
     home: {
-      eyebrow: "Diagnosis · Repair · Continuity",
-      titleLead: "Your equipment should work for you,",
-      titleAccent: "not the other way around.",
+      eyebrow: "Support · Maintenance · Solutions",
+      title: "Your technology deserves to perform at its best.",
       description:
-        "We handle incidents, maintain computers and organize the technology behind your day-to-day work. With clear diagnosis and proportional solutions.",
+        "Technology solutions, maintenance and specialized support so your devices always keep up with what you need.",
+      heroNote:
+        "We are a service company: we diagnose, maintain and support the technology you use every day.",
       heroImageAlt:
-        "Technology workspace with a laptop and diagnostic tools on the desk.",
+        "Laptop on a work surface with a diagnostic interface layered over it.",
       pillars: [
         {
-          label: "Diagnosis first",
-          text: "We identify the cause before proposing an intervention.",
+          label: "Specialized support",
+          text: "Help with incidents and everyday questions.",
         },
         {
-          label: "Clear language",
-          text: "We explain what is happening and what options you have, without jargon.",
+          label: "Maintenance",
+          text: "Reviews that keep your devices in good shape.",
         },
         {
-          label: "Final verification",
-          text: "We check the result and leave useful recommendations.",
+          label: "Technology solutions",
+          text: "Optimization, networks and backup.",
         },
       ],
-      servicesEyebrow: "Services",
-      servicesTitleLead: "What we do to keep everything",
-      servicesTitleAccent: "working.",
-      servicesDescription:
-        "Every service starts with a concrete review. We do not assume the same solution fits every device.",
-      coverageEyebrow: "Technology coverage",
-      coverageTitleLead: "From a single fault to your",
-      coverageTitleAccent: "infrastructure.",
-      coverageDescription:
-        "One technology environment has many layers. We review each one with the same criterion: understand before intervening.",
-      layerPrefix: "Layer",
-      layerOne: "Work devices",
-      layerTwo: "Systems and performance",
-      layerThree: "Connection and continuity",
-      layerConnected: "Everything connected",
-      workingEyebrow: "How we work",
-      workingTitleLead: "Less noise.",
-      workingTitleAccent: "More clarity.",
-      workingDescription:
-        "Trust is built with understandable processes and verifiable results. This is how we approach every request.",
-      processEyebrow: "Process",
-      processTitle: "How we work with you",
-      processDescription:
-        "A simple path designed so you know where we are and what comes next in every case.",
+      trust: {
+        eyebrow: "Trust",
+        title: "Real capabilities, explained plainly.",
+        description:
+          "We do not publish figures or credentials that have not been confirmed. Here is what we can say with certainty today: the devices we work with and the services we offer.",
+        equipmentLabel: "Devices we work with",
+        solutionsLabel: "Solution areas",
+        servicesLabel: "Available services",
+        note: "Verifiable indicators and testimonials will be added once the company confirms them.",
+      },
+      problem: {
+        eyebrow: "The problem",
+        title: "Problems with your device?",
+        description:
+          "A slow computer, a sudden fault or a question about what to upgrade. You do not need to arrive with a diagnosis: describe what is happening and connect it with the service that can help.",
+        listLabel: "Common situations",
+        serviceLabel: "Related service",
+        resolution: "Don't worry, we have the solution.",
+        note: "If your situation is not listed here, you can also ask us directly.",
+        items: [
+          { title: "The computer is running slowly." },
+          { title: "A device stopped turning on." },
+          { title: "The device keeps failing." },
+          { title: "It needs maintenance." },
+          { title: "You are not sure which component to upgrade." },
+          { title: "You need technical assistance." },
+        ],
+      },
+      benefits: {
+        eyebrow: "Benefits",
+        title: "What you get when you work with us.",
+        description:
+          "A technology service is measured by how clearly it diagnoses and how well it explains. This is what you will find in every request.",
+        diagramLabel: "Service approach",
+        diagramCaption: "Understand · Explain · Resolve",
+        items: [
+          {
+            title: "Diagnosis and technical guidance",
+            description:
+              "We identify the cause before proposing an intervention and explain the options in plain language.",
+          },
+          {
+            title: "Maintenance and optimization",
+            description:
+              "Reviews and adjustments that keep devices healthy and responsive in daily use.",
+          },
+          {
+            title: "Solutions for different devices",
+            description:
+              "Desktops, laptops, systems and networks: each case is approached according to the device and its context.",
+          },
+          {
+            title: "Support throughout the process",
+            description:
+              "You know where your request stands and what is proposed before any work begins.",
+          },
+          {
+            title: "Focused on real needs",
+            description:
+              "We prioritize what the device actually needs, without adding anything unnecessary.",
+          },
+        ],
+      },
+      how: {
+        eyebrow: "Service flow",
+        title: "How does it work?",
+        description:
+          "A simple path so you always know what is happening with your request.",
+        note: "The path adapts to each case; these are the main moments.",
+        cta: "How to request support",
+      },
+      faq: {
+        eyebrow: "Frequently asked questions",
+        title: "Before you write to us.",
+        description:
+          "Clear, careful answers. When commercial information is missing, we invite you to ask us directly.",
+        note: "Is your situation not listed here?",
+        items: [
+          {
+            question: "Which devices can receive maintenance or repair?",
+            answer:
+              "We work with desktop computers and laptops, and we review software, performance and connectivity. If you have another device, ask us and we will confirm whether we can help.",
+          },
+          {
+            question: "How do I request technical support?",
+            answer:
+              "You can write to us on WhatsApp or email, or call us. The support page also explains what information is useful to have ready.",
+          },
+          {
+            question: "Can I ask about a problem before bringing my device in?",
+            answer:
+              "Yes. You can describe what is happening before bringing the device in; that information helps us guide the first review.",
+          },
+          {
+            question: "Do you offer preventive maintenance?",
+            answer:
+              "Yes, preventive maintenance is one of our services. Ask us for its scope based on your device.",
+          },
+          {
+            question: "Do you also sell computers and accessories?",
+            answer:
+              "Technology products are offered through our external store. This site focuses on support, maintenance and technology services.",
+          },
+          {
+            question: "How can I find out the cost of a service?",
+            answer:
+              "It depends on the service and the case. Write to us describing the device and the situation for guidance; commercial details are confirmed directly.",
+          },
+        ],
+      },
+      finalCta: {
+        eyebrow: "Next step",
+        title: "Your technology deserves to be in good hands.",
+        description:
+          "We are here to help you find the solution you need.",
+        channelsLabel: "Direct channels",
+      },
+    },
+    heroVisual: {
+      status: "Status",
+      statusValue: "Device under review",
+      diagnostic: "Diagnosis",
+      diagnosticValue: "Identifying the cause",
+      support: "Support",
+      supportValue: "Specialized assistance",
+      caption: "Support · Maintenance · Repair",
     },
     servicesPage: {
       eyebrow: "Services",
@@ -867,7 +1071,7 @@ const translations = {
       title: "Tell us what is happening.",
       description:
         "Write through your preferred channel and describe the device and the problem. With that information we can guide the first review.",
-      contactButton: "Go to contact",
+      contactButton: "Request support",
       storeButton: "External store",
       channelsLabel: "Support channels",
     },
@@ -887,14 +1091,6 @@ const translations = {
     loading: {
       ariaLabel: "Loading content",
       hidden: "Loading content…",
-    },
-    heroVisual: {
-      status: "Status",
-      stable: "System stable",
-      diagnostic: "Diagnosis",
-      load: "load",
-      connectivity: "Connectivity",
-      networkActive: "Network active",
     },
     differentials: [
       {
@@ -920,24 +1116,24 @@ const translations = {
     ],
     processSteps: [
       {
-        title: "Tell us what is happening",
+        title: "Tell us what you need",
         description:
-          "Describe the device, the symptoms and how long they have been present. That information guides the first review.",
+          "Describe your problem or need in your own words. You do not need to know the name of the service.",
       },
       {
-        title: "Diagnosis",
+        title: "We assess your device",
         description:
-          "We review the condition of the device and run the tests needed to find the cause of the problem.",
+          "We review the situation to identify what is happening and which alternatives are possible.",
       },
       {
-        title: "Options and next steps",
+        title: "We present a solution",
         description:
-          "We share what we found and the available alternatives before carrying out any intervention.",
+          "We explain the work to be done and the options before carrying out any intervention.",
       },
       {
-        title: "Intervention and verification",
+        title: "We resolve your need",
         description:
-          "We carry out the agreed solution and check that everything works as expected.",
+          "We carry out the agreed service and check the result.",
       },
     ],
     technologyCategories: [
@@ -1217,6 +1413,37 @@ export function getLocalizedTechnologyCategories(
 
 export function getLocalizedSupportTopics(locale: Locale): readonly SupportTopic[] {
   return getDictionary(locale).supportTopics.map((topic) => ({ ...topic }));
+}
+
+export type LocalizedProblem = Problem & { title: string };
+
+export function getLocalizedProblems(locale: Locale): readonly LocalizedProblem[] {
+  const copy = getDictionary(locale).home.problem.items;
+
+  return problems.map((problem, index) => ({
+    ...problem,
+    title: copy[index].title,
+  }));
+}
+
+export type LocalizedBenefit = Benefit & { title: string; description: string };
+
+export function getLocalizedBenefits(locale: Locale): readonly LocalizedBenefit[] {
+  const copy = getDictionary(locale).home.benefits.items;
+
+  return benefits.map((benefit, index) => ({
+    ...benefit,
+    ...copy[index],
+  }));
+}
+
+export type LocalizedFaq = { id: string; question: string; answer: string };
+
+export function getLocalizedFaq(locale: Locale): readonly LocalizedFaq[] {
+  return getDictionary(locale).home.faq.items.map((item, index) => ({
+    id: `faq-${index + 1}`,
+    ...item,
+  }));
 }
 
 const differentialsIcons = [

@@ -48,30 +48,34 @@ export type ProcessStep = {
   description: string;
 };
 
+/**
+ * Recorrido de atención. Los textos son deliberadamente generales: no
+ * prometen procedimientos, tiempos ni condiciones comerciales no confirmados.
+ */
 export const processSteps: readonly ProcessStep[] = [
   {
     number: "01",
-    title: "Cuéntanos qué ocurre",
+    title: "Cuéntanos qué necesitas",
     description:
-      "Describe el equipo, los síntomas y desde cuándo los presentas. Esa información orienta la primera revisión.",
+      "Describe tu problema o necesidad con tus palabras. No hace falta conocer el nombre del servicio.",
   },
   {
     number: "02",
-    title: "Diagnóstico",
+    title: "Evaluamos tu equipo",
     description:
-      "Revisamos el estado del equipo y realizamos las pruebas necesarias para encontrar la causa del problema.",
+      "Revisamos la situación para identificar qué ocurre y qué alternativas son posibles.",
   },
   {
     number: "03",
-    title: "Opciones y próximos pasos",
+    title: "Te presentamos una solución",
     description:
-      "Compartimos lo encontrado y las alternativas disponibles antes de realizar cualquier intervención.",
+      "Te explicamos el trabajo que se debe realizar y las opciones antes de intervenir.",
   },
   {
     number: "04",
-    title: "Intervención y verificación",
+    title: "Resolvemos tu necesidad",
     description:
-      "Ejecutamos la solución acordada y comprobamos que todo funcione como se espera.",
+      "Llevamos a cabo el servicio acordado y comprobamos el resultado.",
   },
 ];
 
@@ -144,4 +148,35 @@ export const supportTopics: readonly SupportTopic[] = [
     answer:
       "El horario oficial está pendiente de confirmación. En cuanto esté disponible se publicará en la página de contacto.",
   },
+];
+
+export type Problem = {
+  id: string;
+  /** Servicio real del catálogo al que conecta esta situación. */
+  serviceSlug: string;
+  icon: IconName;
+};
+
+/** Situaciones habituales. El texto localizado vive en `translations.ts`. */
+export const problems: readonly Problem[] = [
+  { id: "slow", serviceSlug: "optimizacion-y-rendimiento", icon: "gauge" },
+  { id: "no-power", serviceSlug: "reparacion-de-equipos", icon: "zap" },
+  { id: "faults", serviceSlug: "soporte-tecnico", icon: "wrench" },
+  { id: "maintenance", serviceSlug: "mantenimiento-preventivo", icon: "clipboard" },
+  { id: "upgrade", serviceSlug: "soporte-tecnico", icon: "cpu" },
+  { id: "assistance", serviceSlug: "soporte-tecnico", icon: "headphones" },
+];
+
+export type Benefit = {
+  id: string;
+  icon: IconName;
+};
+
+/** Lo que obtiene el cliente. El texto localizado vive en `translations.ts`. */
+export const benefits: readonly Benefit[] = [
+  { id: "diagnosis", icon: "search" },
+  { id: "maintenance", icon: "refresh" },
+  { id: "devices", icon: "laptop" },
+  { id: "accompaniment", icon: "headphones" },
+  { id: "real-needs", icon: "lightbulb" },
 ];

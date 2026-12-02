@@ -76,6 +76,8 @@ export default async function ServicePage({ params }: ServicePageProps) {
         eyebrow={service.category}
         title={service.title}
         description={service.description}
+        code="SVC"
+        index="03"
       >
         <nav
           aria-label={copy.nav.breadcrumb}
@@ -83,19 +85,19 @@ export default async function ServicePage({ params }: ServicePageProps) {
         >
           <Link
             href={localizedPath(locale, routes.home)}
-            className="transition-colors hover:text-turquoise"
+            className="transition-colors hover:text-primary"
           >
             {copy.common.home}
           </Link>
           <span aria-hidden="true">/</span>
           <Link
             href={localizedPath(locale, routes.services)}
-            className="transition-colors hover:text-turquoise"
+            className="transition-colors hover:text-primary"
           >
             {copy.common.services}
           </Link>
           <span aria-hidden="true">/</span>
-          <span className="text-deep" aria-current="page">
+          <span className="text-primary" aria-current="page">
             {service.title}
           </span>
         </nav>
@@ -109,7 +111,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
           <div className="grid gap-12 lg:grid-cols-[1fr_0.9fr] lg:gap-20">
             <div>
               <div className="flex items-center gap-4">
-                <span className="grid size-12 place-items-center border border-night/20 text-deep">
+                <span className="grid size-12 place-items-center border border-line text-primary">
                   <Icon name={service.icon} className="size-5" />
                 </span>
                 <span className="text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-muted">
@@ -118,7 +120,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
               </div>
               <h2
                 id="alcance-title"
-                className="mt-8 text-3xl font-semibold tracking-[-0.035em] text-night"
+                className="mt-8 text-3xl font-semibold tracking-[-0.035em] text-ice"
               >
                 {labels.includes}
               </h2>
@@ -129,7 +131,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
                     className="flex gap-4 text-sm leading-6 text-muted"
                   >
                     <Check
-                      className="mt-1 size-4 shrink-0 text-turquoise"
+                      className="mt-1 size-4 shrink-0 text-primary"
                       aria-hidden="true"
                     />
                     {item}
@@ -139,14 +141,14 @@ export default async function ServicePage({ params }: ServicePageProps) {
             </div>
 
             <div className="border-t border-line pt-8 lg:border-l lg:border-t-0 lg:pl-16 lg:pt-0">
-              <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-turquoise">
+              <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">
                 {labels.approach}
               </h2>
               <ul className="mt-6 space-y-5">
                 {service.highlights.map((highlight) => (
                   <li
                     key={highlight}
-                    className="border-b border-line pb-5 text-lg tracking-[-0.02em] text-night"
+                    className="border-b border-line pb-5 text-lg tracking-[-0.02em] text-ice"
                   >
                     {highlight}
                   </li>
@@ -154,7 +156,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
               </ul>
 
               <div className="mt-10">
-                <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-deep">
+                <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">
                   {labels.typicalCases}
                 </h2>
                 <ul className="mt-5 space-y-3">
@@ -164,7 +166,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
                       className="flex gap-3 text-sm leading-6 text-muted"
                     >
                       <span
-                        className="mt-2.5 size-1 shrink-0 bg-turquoise"
+                        className="mt-2.5 size-1 shrink-0 bg-primary"
                         aria-hidden="true"
                       />
                       {item}
@@ -182,10 +184,10 @@ export default async function ServicePage({ params }: ServicePageProps) {
         aria-labelledby="metodo-title"
       >
         <div className="container-shell">
-          <span className="eyebrow text-deep">{labels.methodEyebrow}</span>
+          <span className="eyebrow text-primary">{labels.methodEyebrow}</span>
           <h2
             id="metodo-title"
-            className="mt-5 max-w-2xl text-3xl font-semibold tracking-[-0.035em] text-night"
+            className="mt-5 max-w-2xl text-3xl font-semibold tracking-[-0.035em] text-ice"
           >
             {labels.methodTitle}
           </h2>
@@ -203,7 +205,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
           <div className="flex flex-wrap items-end justify-between gap-6">
             <h2
               id="relacionados-title"
-              className="text-2xl font-semibold tracking-[-0.03em] text-night"
+              className="text-2xl font-semibold tracking-[-0.03em] text-ice"
             >
               {labels.relatedTitle}
             </h2>
@@ -223,10 +225,10 @@ export default async function ServicePage({ params }: ServicePageProps) {
                   locale,
                   `${routes.services}/${item.slug}`,
                 )}
-                className="group flex items-start justify-between gap-4 border-t border-line pt-5 transition-colors hover:border-turquoise"
+                className="group flex items-start justify-between gap-4 border-t border-line pt-5 transition-colors hover:border-primary"
               >
                 <span>
-                  <span className="block text-base font-medium text-night">
+                  <span className="block text-base font-medium text-ice">
                     {item.title}
                   </span>
                   <span className="mt-2 block text-xs leading-5 text-muted">
@@ -234,7 +236,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
                   </span>
                 </span>
                 <ArrowUpRight
-                  className="mt-1 size-4 shrink-0 text-deep/40 transition-colors group-hover:text-turquoise"
+                  className="mt-1 size-4 shrink-0 text-primary/40 transition-colors group-hover:text-primary"
                   aria-hidden="true"
                 />
               </Link>

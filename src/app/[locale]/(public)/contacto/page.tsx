@@ -41,6 +41,8 @@ export default async function ContactPage({ params }: ContactPageProps) {
         eyebrow={copy.contact.eyebrow}
         title={copy.contact.title}
         description={copy.contact.description}
+        code="CNT"
+        index="05"
       />
 
       <section
@@ -62,14 +64,14 @@ export default async function ContactPage({ params }: ContactPageProps) {
 
           <div className="border-t border-line pt-8 lg:border-l lg:border-t-0 lg:pl-16 lg:pt-0">
             <div className="flex items-center gap-3">
-              <span className="grid size-10 place-items-center border border-night/20 text-deep">
+              <span className="grid size-10 place-items-center border border-line text-primary">
                 <ClipboardCheck className="size-5" aria-hidden="true" />
               </span>
               <span className="text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-muted">
                 {copy.contact.beforeLabel}
               </span>
             </div>
-            <h2 className="mt-6 text-2xl font-semibold tracking-[-0.03em] text-night">
+            <h2 className="mt-6 text-2xl font-semibold tracking-[-0.03em] text-ice">
               {copy.contact.helpTitle}
             </h2>
             <p className="mt-4 max-w-lg text-sm leading-6 text-muted">
@@ -79,10 +81,10 @@ export default async function ContactPage({ params }: ContactPageProps) {
               {copy.contact.preparation.map((item) => (
                 <li
                   key={item}
-                  className="flex gap-3 text-sm leading-6 text-night"
+                  className="flex gap-3 text-sm leading-6 text-ice"
                 >
                   <span
-                    className="mt-2.5 size-1 shrink-0 bg-turquoise"
+                    className="mt-2.5 size-1 shrink-0 bg-primary"
                     aria-hidden="true"
                   />
                   {item}
@@ -91,7 +93,7 @@ export default async function ContactPage({ params }: ContactPageProps) {
             </ul>
 
             <div className="mt-12 border border-line bg-surface p-6">
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-deep">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">
                 {copy.contact.storeTitle}
               </p>
               <p className="mt-3 text-sm leading-6 text-muted">
@@ -116,9 +118,9 @@ export default async function ContactPage({ params }: ContactPageProps) {
         aria-label={copy.contact.attentionLabel}
       >
         <div className="container-shell flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-sm text-night">{contact.responseNote}</p>
+          <p className="text-sm text-ice">{contact.responseNote}</p>
           <p className="text-xs text-muted">
-            {contact.location} · {contact.schedule}
+            {contact.location} Â· {contact.schedule}
           </p>
         </div>
       </section>

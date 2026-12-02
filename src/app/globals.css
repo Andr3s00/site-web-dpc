@@ -1,66 +1,118 @@
 @import "tailwindcss";
 
 /*
- * Paleta corporativa:
- * Azul noche #07172B · Azul profundo #123B5A · Turquesa #18C3CE
- * Blanco hueso #F5F3EA · Blanco #FFFFFF
+ * DPC — NEO-FUTURISTIC DIGITAL TECHNOLOGY
+ * Única fuente de color del proyecto. Todos los componentes consumen los
+ * tokens semánticos expuestos en `@theme inline`.
+ *
+ * Azul hielo      #F4F8FF  · fondo principal
+ * Blanco          #FFFFFF  · secciones y superficies
+ * Azul cobalto    #145CFF  · elementos principales (rellenos)
+ * Azul eléctrico  #087BFF  · iluminación y profundidad
+ * Azul cian       #0B7FD1  · bordes luminosos y hologramas
+ * Azul noche      #0A1C3C  · texto principal
+ * Azul índigo     #123E9C  · CTA y acentos de contraste (antes naranja)
  */
 :root {
-  --night: #07172b;
-  --night-soft: #0d2440;
-  --deep: #123b5a;
-  --turquoise: #18c3ce;
-  --bone: #f5f3ea;
-  --white: #ffffff;
+  --space: #F4F8FF;
+  --night: #FFFFFF;
+  --cobalt: #145CFF;
+  --electric: #087BFF;
+  --cyan: #0B7FD1;
+  --ice: #0A1C3C;
+  --energy: #123E9C;
 
-  --background: var(--bone);
-  --foreground: var(--night);
-  --surface: var(--white);
-  --surface-soft: #eceae0;
-  --muted: #4d6073;
-  --muted-light: #9fb2c2;
-  --line: rgba(7, 23, 43, 0.13);
-  --line-light: rgba(245, 243, 234, 0.16);
+  /* Superficies y texto derivados, ya resueltos para evitar color-mix anidado. */
+  --surface-soft: #E8F1FF;
+  --surface-warm: #E3EEFF;
+  --night-soft: #E6F0FF;
+  --muted: #4A6285;
+  --muted-light: #D7E4F7;
+
+  --line: rgba(11, 127, 209, 0.16);
+  --line-light: rgba(10, 28, 60, 0.16);
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
+  color-scheme: light;
 }
 
 @theme inline {
+  --color-space: var(--space);
   --color-night: var(--night);
-  --color-night-soft: var(--night-soft);
-  --color-deep: var(--deep);
-  --color-turquoise: var(--turquoise);
-  --color-bone: var(--bone);
-  --color-white: var(--white);
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-surface: var(--surface);
+  --color-cobalt: var(--cobalt);
+  --color-electric: var(--electric);
+  --color-cyan: var(--cyan);
+  --color-ice: var(--ice);
+  --color-energy: var(--energy);
+
+  /* Alias de compatibilidad: el marcado existente usa estos nombres. */
+  --color-white: var(--ice);
+  --color-bone: var(--ice);
+  --color-coral: var(--energy);
+
+  --color-background: var(--space);
+  --color-foreground: var(--ice);
+  --color-surface: var(--night);
   --color-surface-soft: var(--surface-soft);
+  --color-surface-warm: var(--surface-warm);
+  --color-primary: #0B57D6;
+  --color-primary-strong: var(--cobalt);
+  --color-primary-foreground: #FFFFFF;
+  --color-accent: var(--energy);
+  --color-accent-foreground: #FFFFFF;
   --color-muted: var(--muted);
   --color-muted-light: var(--muted-light);
   --color-line: var(--line);
   --color-line-light: var(--line-light);
+  --color-night-soft: var(--night-soft);
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 88px;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--background, var(--space));
+  color: var(--foreground, var(--ice));
   font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1[id],
+h2[id],
+h3[id] {
+  scroll-margin-top: 6rem;
 }
 
 ::selection {
-  background: var(--turquoise);
-  color: var(--night);
+  background: var(--cyan);
+  color: var(--space);
 }
 
 :focus-visible {
-  outline: 2px solid var(--turquoise);
+  outline: 2px solid var(--cyan);
   outline-offset: 3px;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--space);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(var(--electric), var(--cobalt));
+  border: 2px solid var(--space);
+  border-radius: 999px;
 }
 
 .container-shell {
@@ -76,13 +128,18 @@ body {
   }
 }
 
+/* ------------------------------------------------------------------ */
+/* Tipografía técnica                                                  */
+/* ------------------------------------------------------------------ */
+
 .eyebrow {
   display: inline-flex;
   align-items: center;
   gap: 0.625rem;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
   font-size: 0.6875rem;
   font-weight: 600;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
 }
 
@@ -90,65 +147,570 @@ body {
   content: "";
   width: 1.5rem;
   height: 1px;
-  background: var(--turquoise);
+  background: linear-gradient(90deg, var(--cyan), var(--energy));
+  box-shadow: 0 0 8px rgba(11, 127, 209, 0.7);
 }
 
 .section-rule {
   height: 1px;
-  background: var(--line);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--line),
+    var(--cyan),
+    var(--line),
+    transparent
+  );
 }
 
-/* Fondo espacial sutil: rejilla con desvanecimiento radial. */
+.text-glow {
+  text-shadow: 0 0 18px rgba(8, 123, 255, 0.55);
+}
+
+.text-glow-cyan {
+  text-shadow: 0 0 16px rgba(11, 127, 209, 0.6);
+}
+
+/* ------------------------------------------------------------------ */
+/* Geometría espacial                                                  */
+/* ------------------------------------------------------------------ */
+
 .spatial-grid {
+  --grid-line: rgba(11, 127, 209, 0.16);
   background-image:
-    linear-gradient(to right, rgba(24, 195, 206, 0.09) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(24, 195, 206, 0.09) 1px, transparent 1px);
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
   background-size: 46px 46px;
   -webkit-mask-image: radial-gradient(ellipse at 50% 45%, #000 8%, transparent 72%);
   mask-image: radial-gradient(ellipse at 50% 45%, #000 8%, transparent 72%);
 }
 
+.spatial-grid-inverse {
+  --grid-line: rgba(10, 28, 60, 0.1);
+}
+
 .spatial-glow {
-  background: radial-gradient(circle, rgba(24, 195, 206, 0.2), transparent 66%);
+  --glow-color: rgba(8, 123, 255, 0.28);
+  background: radial-gradient(circle, var(--glow-color), transparent 66%);
   filter: blur(6px);
 }
 
+.spatial-glow-inverse {
+  --glow-color: rgba(8, 123, 255, 0.22);
+}
+
+.spatial-glow-accent {
+  --glow-color: rgba(18, 62, 156, 0.24);
+}
+
+.spatial-glow-cyan {
+  --glow-color: rgba(11, 127, 209, 0.22);
+}
+
 .spatial-ring {
-  border: 1px solid rgba(24, 195, 206, 0.18);
+  border: 1px solid rgba(11, 127, 209, 0.24);
   border-radius: 9999px;
 }
 
-.spatial-scanline {
-  background: linear-gradient(90deg, transparent, rgba(24, 195, 206, 0.55), transparent);
+.spatial-ring-inverse {
+  border-color: rgba(10, 28, 60, 0.22);
 }
+
+/* Línea de energía: cian → naranja, con brillo. */
+.spatial-scanline,
+.energy-line {
+  background: linear-gradient(90deg, transparent, var(--cyan), var(--energy), transparent);
+  box-shadow: 0 0 12px rgba(11, 127, 209, 0.45);
+}
+
+/* Campo de profundidad: puntos estelares sutiles, sin imagen. */
+.starfield {
+  background-image:
+    radial-gradient(1px 1px at 12% 22%, rgba(10, 28, 60, 0.55), transparent),
+    radial-gradient(1px 1px at 28% 68%, rgba(11, 127, 209, 0.45), transparent),
+    radial-gradient(1px 1px at 47% 12%, rgba(10, 28, 60, 0.4), transparent),
+    radial-gradient(1px 1px at 66% 84%, rgba(8, 123, 255, 0.6), transparent),
+    radial-gradient(1px 1px at 82% 38%, rgba(10, 28, 60, 0.5), transparent),
+    radial-gradient(1px 1px at 91% 72%, rgba(11, 127, 209, 0.4), transparent),
+    radial-gradient(1px 1px at 58% 54%, rgba(10, 28, 60, 0.35), transparent);
+}
+
+/* Rejilla de suelo en perspectiva (CSS, barata). */
+.grid-floor {
+  background-image:
+    linear-gradient(to right, rgba(11, 127, 209, 0.12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 127, 209, 0.12) 1px, transparent 1px);
+  background-size: 48px 48px;
+  transform: perspective(420px) rotateX(68deg);
+  transform-origin: center top;
+  -webkit-mask-image: linear-gradient(to bottom, #000, transparent 78%);
+  mask-image: linear-gradient(to bottom, #000, transparent 78%);
+}
+
+/* ------------------------------------------------------------------ */
+/* Superficies con profundidad controlada                              */
+/* ------------------------------------------------------------------ */
 
 .surface-dark {
   background:
-    radial-gradient(ellipse at 78% 18%, rgba(24, 195, 206, 0.09), transparent 46%),
-    linear-gradient(145deg, var(--night) 0%, var(--night-soft) 58%, var(--deep) 100%);
+    radial-gradient(ellipse at 78% 14%, rgba(8, 123, 255, 0.22), transparent 48%),
+    radial-gradient(ellipse at 10% 92%, rgba(20, 92, 255, 0.14), transparent 52%),
+    linear-gradient(160deg, #F4F8FF 0%, #FFFFFF 58%, #F4F8FF 100%);
+}
+
+.surface-cobalt {
+  background:
+    radial-gradient(circle at 84% 10%, rgba(8, 123, 255, 0.5), transparent 52%),
+    radial-gradient(circle at 10% 94%, rgba(11, 127, 209, 0.16), transparent 52%),
+    linear-gradient(150deg, #FFFFFF 0%, #DCEBFF 55%, #FFFFFF 100%);
+}
+
+.surface-ice {
+  background:
+    radial-gradient(ellipse at 86% 8%, rgba(8, 123, 255, 0.18), transparent 48%),
+    linear-gradient(140deg, #FFFFFF 0%, #E8F1FF 100%);
+}
+
+/* Panel holográfico reutilizable. */
+.hud-panel {
+  position: relative;
+  border: 1px solid rgba(11, 127, 209, 0.34);
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.94), rgba(232, 241, 255, 0.92));
+  box-shadow:
+    0 0 0 1px rgba(10, 28, 60, 0.12),
+    0 10px 44px rgba(0, 90, 200, 0.16),
+    inset 0 0 26px rgba(8, 123, 255, 0.09);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.hud-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--cyan), var(--energy), transparent);
+  opacity: 0.85;
+}
+
+/* Esquinas técnicas (4), para envolver visuales y paneles. */
+.hud-corners {
+  position: relative;
+}
+.hud-corners::before,
+.hud-corners::after {
+  content: "";
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+  z-index: 3;
+}
+.hud-corners::before {
+  top: -1px;
+  left: -1px;
+  border-top: 1px solid var(--cyan);
+  border-left: 1px solid var(--cyan);
+  box-shadow: -2px -2px 10px rgba(11, 127, 209, 0.35);
+}
+.hud-corners::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 1px solid var(--energy);
+  border-right: 1px solid var(--energy);
+  box-shadow: 2px 2px 10px rgba(18, 62, 156, 0.35);
+}
+.hud-corners > .hud-corner-tr,
+.hud-corners > .hud-corner-bl {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+  z-index: 3;
+}
+.hud-corners > .hud-corner-tr {
+  top: -1px;
+  right: -1px;
+  border-top: 1px solid rgba(11, 127, 209, 0.55);
+  border-right: 1px solid rgba(11, 127, 209, 0.55);
+}
+.hud-corners > .hud-corner-bl {
+  bottom: -1px;
+  left: -1px;
+  border-bottom: 1px solid rgba(11, 127, 209, 0.55);
+  border-left: 1px solid rgba(11, 127, 209, 0.55);
+}
+
+/* Marco con esquinas técnicas (legado, recoloreado). */
+.tech-frame {
+  position: relative;
+}
+.tech-frame::before,
+.tech-frame::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+  z-index: 2;
+}
+.tech-frame::before {
+  top: -1px;
+  left: -1px;
+  border-top: 1px solid var(--cyan);
+  border-left: 1px solid var(--cyan);
+}
+.tech-frame::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 1px solid var(--energy);
+  border-right: 1px solid var(--energy);
+}
+
+.hud-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--cyan);
+  box-shadow: 0 0 10px var(--cyan);
+}
+.hud-dot--accent {
+  background: var(--energy);
+  box-shadow: 0 0 10px var(--energy);
+}
+
+/* Punto de nodo luminoso del recorrido. */
+.energy-node {
+  border: 1px solid rgba(11, 127, 209, 0.55);
+  box-shadow:
+    0 0 0 6px rgba(8, 123, 255, 0.08),
+    0 0 22px rgba(11, 127, 209, 0.28),
+    inset 0 0 14px rgba(8, 123, 255, 0.25);
+}
+
+/* ------------------------------------------------------------------ */
+/* Botones — microinteracción con propósito (Emil Kowalski)            */
+/* ------------------------------------------------------------------ */
+
+/*
+ * En `@layer components` para que las utilities de Tailwind (p. ej. `hidden`,
+ * `lg:inline-flex`) puedan sobrescribir `display`. Si este bloque quedara sin
+ * layer, ganaría en la cascada y el botón CTA del header se mostraría en móvil.
+ */
+@layer components {
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 3px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 160ms var(--ease-out),
+    border-color 160ms var(--ease-out),
+    color 160ms var(--ease-out),
+    box-shadow 160ms var(--ease-out);
+}
+.btn:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+.btn:active {
+  transform: translateY(1px) scale(0.99);
+}
+.btn[aria-disabled="true"],
+.btn:disabled {
+  pointer-events: none;
+  opacity: 0.45;
+}
+
+.btn--sm {
+  min-height: 2.25rem;
+  padding-inline: 1rem;
+  font-size: 0.75rem;
+}
+.btn--md {
+  min-height: 2.75rem;
+  padding-inline: 1.25rem;
+}
+.btn--lg {
+  min-height: 3rem;
+  padding-inline: 1.5rem;
+}
+
+/* CTA principal: naranja energético con resplandor controlado. */
+.btn--accent {
+  background: var(--energy);
+  color: var(--space);
+  box-shadow: 0 8px 26px rgba(18, 62, 156, 0.28), inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+.btn--primary {
+  background: var(--cobalt);
+  color: #FFFFFF;
+  box-shadow: 0 8px 26px rgba(20, 92, 255, 0.28), inset 0 0 0 1px rgba(10, 28, 60, 0.12);
+}
+.btn--light {
+  background: var(--ice);
+  color: var(--space);
+  box-shadow: 0 8px 26px rgba(8, 123, 255, 0.22);
+}
+.btn--outline {
+  border: 1px solid rgba(11, 127, 209, 0.4);
+  color: var(--cyan);
+  background: rgba(11, 127, 209, 0.04);
+}
+.btn--inverse {
+  border: 1px solid var(--line-light);
+  color: #FFFFFF;
+  background: rgba(10, 28, 60, 0.03);
+}
+.btn--quiet {
+  color: var(--cyan);
+  text-decoration: underline;
+  text-decoration-color: rgba(18, 62, 156, 0.6);
+  text-underline-offset: 4px;
+  background: transparent;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn--accent:hover {
+    background: #1B4FC0;
+    box-shadow: 0 10px 32px rgba(18, 62, 156, 0.42);
+    transform: translateY(-2px);
+  }
+  .btn--primary:hover {
+    background: #2b6dff;
+    box-shadow: 0 10px 32px rgba(20, 92, 255, 0.42);
+    transform: translateY(-2px);
+  }
+  .btn--light:hover {
+    background: #123356;
+    transform: translateY(-2px);
+  }
+  .btn--outline:hover {
+    border-color: var(--cyan);
+    background: rgba(11, 127, 209, 0.12);
+    box-shadow: 0 0 22px rgba(11, 127, 209, 0.2);
+    transform: translateY(-2px);
+  }
+  .btn--inverse:hover {
+    border-color: var(--cyan);
+    color: var(--cyan);
+    background: rgba(11, 127, 209, 0.08);
+    transform: translateY(-2px);
+  }
+  .btn--quiet:hover {
+    text-decoration-color: var(--cyan);
+  }
+}
+} /* /@layer components — botones */
+
+/* ------------------------------------------------------------------ */
+/* Animaciones ambientales (transform/opacity, propósito deliberado)    */
+/* ------------------------------------------------------------------ */
+
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes holo-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes glow-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes dot-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(0.72);
+  }
+}
+
+@keyframes hud-scan {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.5;
+  }
+  85% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateY(520%);
+    opacity: 0;
+  }
+}
+
+/* Iluminación animada: solo opacity (compositor), nunca background-position. */
+@keyframes energy-pulse {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes ring-spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 @keyframes skeleton-pulse {
   0%,
   100% {
-    opacity: 0.45;
+    opacity: 0.4;
   }
   50% {
-    opacity: 0.85;
+    opacity: 0.8;
   }
+}
+
+.hero-reveal {
+  animation: hero-in 0.72s var(--ease-out) both;
+}
+.hero-reveal-1 {
+  animation-delay: 0.05s;
+}
+.hero-reveal-2 {
+  animation-delay: 0.12s;
+}
+.hero-reveal-3 {
+  animation-delay: 0.19s;
+}
+.hero-reveal-4 {
+  animation-delay: 0.26s;
+}
+.hero-reveal-5 {
+  animation-delay: 0.33s;
+}
+
+.holo-float {
+  animation: holo-float 7s ease-in-out infinite;
+}
+.holo-float-2 {
+  animation-delay: -2.4s;
+  animation-duration: 8.5s;
+}
+.holo-float-3 {
+  animation-delay: -4.8s;
+  animation-duration: 9.5s;
+}
+
+.glow-pulse {
+  animation: glow-pulse 6s ease-in-out infinite;
+}
+.glow-pulse-fast {
+  animation: glow-pulse 3.4s ease-in-out infinite;
+}
+
+.hud-pulse {
+  animation: dot-pulse 2.4s ease-in-out infinite;
+}
+
+.energy-flow {
+  animation: energy-pulse 4s ease-in-out infinite;
+}
+
+.ring-spin {
+  animation: ring-spin 26s linear infinite;
+}
+
+.hud-scanline {
+  height: 20%;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(11, 127, 209, 0.35),
+    transparent
+  );
+  animation: hud-scan 5.2s linear infinite;
 }
 
 .skeleton {
   animation: skeleton-pulse 1.6s ease-in-out infinite;
-  background: var(--surface-soft);
+  background: var(--muted-light);
 }
+
+/* Acordeón accesible (Base UI + transición de altura). */
+.faq-panel {
+  height: var(--accordion-panel-height);
+  overflow: hidden;
+  transition:
+    height 0.28s var(--ease-out),
+    opacity 0.24s ease;
+}
+.faq-panel[data-starting-style],
+.faq-panel[data-ending-style] {
+  height: 0;
+  opacity: 0;
+}
+
+/* ------------------------------------------------------------------ */
+/* Accesibilidad: movimiento reducido                                  */
+/* ------------------------------------------------------------------ */
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
-  .skeleton {
+  .skeleton,
+  .hero-reveal,
+  .holo-float,
+  .holo-float-2,
+  .holo-float-3,
+  .glow-pulse,
+  .glow-pulse-fast,
+  .hud-scanline,
+  .hud-pulse,
+  .energy-flow,
+  .ring-spin {
     animation: none;
+  }
+
+  .btn {
+    transition: none;
+  }
+
+  .faq-panel {
+    transition: none;
   }
 }

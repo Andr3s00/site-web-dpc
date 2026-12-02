@@ -46,6 +46,8 @@ export default async function ServicesPage({ params }: ServicesPageProps) {
         eyebrow={copy.servicesPage.eyebrow}
         title={copy.servicesPage.title}
         description={copy.servicesPage.description}
+        code="SVC"
+        index="02"
       />
 
       <section
@@ -55,12 +57,12 @@ export default async function ServicesPage({ params }: ServicesPageProps) {
         <div className="container-shell">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div>
-              <span className="eyebrow text-deep">
+              <span className="eyebrow text-primary">
                 {copy.servicesPage.catalogEyebrow}
               </span>
               <h2
                 id="catalogo-title"
-                className="mt-5 text-3xl font-semibold tracking-[-0.035em] text-night"
+                className="mt-5 text-3xl font-semibold tracking-[-0.035em] text-ice"
               >
                 {copy.servicesPage.catalogTitle}
               </h2>
@@ -88,12 +90,12 @@ export default async function ServicesPage({ params }: ServicesPageProps) {
         aria-labelledby="categorias-title"
       >
         <div className="container-shell">
-          <span className="eyebrow text-deep">
+          <span className="eyebrow text-primary">
             {copy.servicesPage.organizationEyebrow}
           </span>
           <h2
             id="categorias-title"
-            className="mt-5 max-w-2xl text-3xl font-semibold tracking-[-0.035em] text-night"
+            className="mt-5 max-w-2xl text-3xl font-semibold tracking-[-0.035em] text-ice"
           >
             {copy.servicesPage.organizationTitle}
           </h2>
@@ -106,10 +108,10 @@ export default async function ServicesPage({ params }: ServicesPageProps) {
 
               return (
                 <article key={category.number} className="border-t border-line pt-6">
-                  <span className="font-mono text-xs text-deep/60">
+                  <span className="font-mono text-xs text-primary">
                     {category.number}
                   </span>
-                  <h3 className="mt-4 text-xl font-semibold tracking-[-0.025em] text-night">
+                  <h3 className="mt-4 text-xl font-semibold tracking-[-0.025em] text-ice">
                     {category.title}
                   </h3>
                   <p className="mt-3 text-sm leading-6 text-muted">
@@ -123,10 +125,10 @@ export default async function ServicesPage({ params }: ServicesPageProps) {
                             locale,
                             `${routes.services}/${service.slug}`,
                           )}
-                          className="group inline-flex items-center gap-2 text-sm font-medium text-deep transition-colors hover:text-turquoise"
+                          className="group inline-flex items-center gap-2 text-sm font-medium text-primary transition-colors hover:text-accent"
                         >
                           <span
-                            className="size-1 bg-turquoise"
+                            className="size-1 bg-primary"
                             aria-hidden="true"
                           />
                           {service.title}
